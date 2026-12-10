@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berenar Ja · encarga tu merienda</title>
+<meta name="claude:search" content="Prototipo de app para encargar y prepagar la merienda (napolitanas, pizza, croissants, ensaïmadas) antes del patio del instituto, adaptada a móvil y ordenador. Los alumnos eligen, pagan de forma simulada, siguen el estado y recogen con un código; la tienda tiene un panel con plan de horneado por hornadas, tablero de encargos, productos y resumen. Incluye una sección de cómo funciona; parecida a las apps de pedido anticipado y a las pantallas de cocina.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--ink:#1a1b1f;--sub:#6b6f7a;--line:#e6e8ec;--blue:#2347d6;--blue-soft:#e9edfc;--butter:#ffd45c;--butter-soft:#fff6d9;--green:#1f8a5b;--green-soft:#e3f4ec;--red:#c4373a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--surface:#1a1c21;--ink:#f2f3f5;--sub:#9a9fab;--line:#2a2d34;--blue:#5b7cff;--blue-soft:#1e2540;--butter:#f3c443;--butter-soft:#3a3218;--green:#3cbf85;--green-soft:#173326;--red:#ff6b6e}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.tn{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-nap" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="9" fill="#e7a95c"/><rect x="8" y="18" width="48" height="10" rx="5" fill="#f2c27f"/><path d="M18 34h28M18 40h28" stroke="#5a3218" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="i-njq" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="9" fill="#e9b06a"/><rect x="8" y="18" width="48" height="10" rx="5" fill="#f4ca8c"/><path d="M14 36c6-4 10 4 18 0s12-4 18 0" stroke="#ffd45c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 42c8-3 24-3 32 0" stroke="#e78f8f" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-piz" viewBox="0 0 64 64"><path d="M10 16c14-6 30-6 44 0L32 56z" fill="#f2c45e"/><path d="M10 16c14-6 30-6 44 0l-3 6c-12-5-26-5-38 0z" fill="#d98f3d"/><circle cx="26" cy="28" r="4" fill="#d6463a"/><circle cx="38" cy="30" r="4" fill="#d6463a"/><circle cx="32" cy="41" r="3.5" fill="#d6463a"/></symbol>
+ <symbol id="i-cro" viewBox="0 0 64 64"><path d="M8 40c2-10 8-16 14-18l4 22c-8 2-14 1-18-4z" fill="#d98f3d"/><path d="M56 40c-2-10-8-16-14-18l-4 22c8 2 14 1 18-4z" fill="#d98f3d"/><path d="M22 22c6-4 14-4 20 0l-4 24c-4 1-8 1-12 0z" fill="#efb35f"/><path d="M30 22l-2 24M36 22l2 24" stroke="#c27a2c" stroke-width="2"/></symbol>
+ <symbol id="i-ens" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#f1d3a1"/><path d="M32 34m-3 0a3 3 0 1 1 6 0a8 8 0 1 1-16 0a13 13 0 1 1 26 0a18 18 0 1 1-36 0" stroke="#d8a55e" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="22" cy="22" r="1.6"/><circle cx="40" cy="20" r="1.6"/><circle cx="46" cy="38" r="1.6"/><circle cx="20" cy="44" r="1.6"/><circle cx="34" cy="48" r="1.6"/></g></symbol>
+ <symbol id="i-don" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#e3a052"/><circle cx="32" cy="34" r="19" fill="#f08fb0"/><circle cx="32" cy="34" r="7" fill="var(--tile,#fde8ef)"/><g stroke-width="2.5" stroke-linecap="round"><path d="M22 24l3 2" stroke="#fff"/><path d="M42 26l-2 3" stroke="#ffd45c"/><path d="M44 42l-3 1" stroke="#5b7cff"/><path d="M20 40l3-1" stroke="#ffd45c"/><path d="M33 47l1-3" stroke="#fff"/></g></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-oven" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="9" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 6.5h1M10 6.5h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="7" fill="var(--ink)"/><rect x="21" y="12" width="22" height="38" rx="3" fill="var(--blue)"/><path d="M26 31l4 4 8-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-ticket" viewBox="0 0 64 64"><path d="M10 16h44v10a6 6 0 0 0 0 12v10H10V38a6 6 0 0 0 0-12z" fill="var(--butter)"/><path d="M22 28h20M22 36h12" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.top.scrolled{border-bottom-color:var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 20px 12px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.mark svg{width:30px;height:30px;flex:none}
+.nav{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.nav button{padding:7px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nav .help-s{display:none}
+.right{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.lang button{padding:7px 9px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media (max-width:520px){.nav .help-l{display:none}.nav .help-s{display:inline}.nav button{padding:7px 9px;font-size:13px}.mark-t{display:none}}
+</style>
+<header class="top" id="top"><div class="top-in">
+  <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--blue)"/><path d="M7 19.5C8 14 11.5 11 16 11s8 3 9 8.5c-2.5 1.6-5.5 2.5-9 2.5s-6.5-.9-9-2.5z" fill="#fff"/><path d="M13 12l-1 9M19 12l1 9" stroke="var(--blue)" stroke-width="1.8"/></svg><span class="mark-t">Berenar Ja</span></div>
+  <div class="right">
+  <nav class="nav" aria-label="Sección">
+    <button id="n-alumno" onclick="go('alumno')">Alumno</button>
+    <button id="n-tienda" onclick="go('tienda')">Tienda</button>
+    <button id="n-info" onclick="go('info')" aria-label="Cómo funciona"><span class="help-l">Cómo funciona</span><span class="help-s">Ayuda</span></button>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma"><button id="l-es" onclick="setLang('es')" title="Español">ES</button><button id="l-ca" onclick="setLang('ca')" title="Català">CA</button></div>
+  </div>
+</div></header>
+
+<style>
+.page{max-width:1180px;margin:0 auto;padding:0 20px calc(120px + env(safe-area-inset-bottom))}
+.narrow{max-width:460px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.035em;font-weight:800;margin:18px 0 6px}
+h2{font-size:19px;letter-spacing:-.02em;font-weight:700;margin:0}
+h3{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
+.lead{color:var(--sub);margin:0;max-width:60ch}
+.small{font-size:13px;color:var(--sub)}
+.sec{margin-top:28px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec-h small{color:var(--sub);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--blue);color:#fff;border-radius:16px;padding:16px 18px;font-weight:700;font-size:16px}
+.cta.c{justify-content:center}.cta:disabled{opacity:.45;cursor:default}
+.cta .n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.2);margin-right:10px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-weight:600;font-size:15px;background:var(--surface);border:1.5px solid var(--line)}
+.btn-dark{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;font-weight:600;font-size:14px;background:var(--ink);color:var(--bg)}
+.link{color:var(--blue);font-weight:600}
+.foot{color:var(--sub);font-size:12px;text-align:center;margin-top:32px}
+.tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;flex:none}
+.tile svg{width:46px;height:46px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--bg);color:var(--sub);white-space:nowrap}
+.badge.y{background:var(--butter);color:#5c4300}.badge.b{background:var(--blue-soft);color:var(--blue)}.badge.g{background:var(--green-soft);color:var(--green)}
+</style>
+<main class="page" id="app"></main>
+
+<style>
+/* Alumno */
+.intro{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{min-width:100%;scroll-snap-align:center;text-align:center;padding:10px 6px}
+.slide .art{width:180px;height:180px;margin:0 auto 22px;border-radius:44px;display:grid;place-items:center}
+.slide .art svg{width:110px;height:110px}
+.slide h1{margin:0 0 8px}.slide .lead{margin:0 auto}
+.dots{display:flex;gap:6px;justify-content:center;margin:26px 0}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:.25s}
+.dots i.on{width:24px;background:var(--ink)}
+.field{display:block;margin-top:14px}
+.field span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;height:50px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.field input:focus{outline:none;border-color:var(--blue)}
+
+.shop-grid{display:grid;gap:28px}
+@media (max-width:959px){.aside{display:none}}
+@media (min-width:960px){.shop-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.aside{position:sticky;top:84px}.cartbar{display:none!important}}
+.deadline{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:18px 0 0}
+.ring{width:38px;height:38px;flex:none}
+.deadline b{display:block;font-size:15px}.deadline span{font-size:13px;color:var(--sub)}
+.status-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;margin-top:18px}
+.status-card code{font:800 22px Onest,system-ui,sans-serif;letter-spacing:.12em;margin-left:auto}
+.status-card small{display:block;opacity:.7;font-size:13px}
+.again{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;width:100%;text-align:left}
+.again .stack{display:flex}.again .stack .tile{width:36px;height:36px;border-radius:10px;margin-right:-8px;border:2px solid var(--surface)}.again .stack svg{width:26px;height:26px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
+.slot b{display:block;font-size:15px}.slot span{font-size:13px;color:var(--sub)}
+.slot[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.menu{overflow:hidden}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 14px;width:100%;text-align:left}
+.item+.item{border-top:1px solid var(--line)}
+.item b{display:block;font-weight:600}
+.price{color:var(--sub);font-size:14px}
+@media (min-width:960px){
+ .menu{display:grid;grid-template-columns:repeat(3,1fr);background:transparent;border:0;gap:12px;overflow:visible}
+ .item{grid-template-columns:1fr auto;grid-template-rows:auto auto;background:var(--surface);border:1px solid var(--line)!important;border-radius:20px;padding:14px;align-items:end}
+ .item .tile{grid-column:1/-1;width:100%;height:140px;border-radius:14px}.item .tile svg{width:92px;height:92px}
+}
+.step{display:flex;align-items:center;background:var(--bg);border-radius:12px;height:38px}
+.step button{width:38px;height:38px;display:grid;place-items:center;font-size:20px;font-weight:600;border-radius:12px}
+.step span{min-width:18px;text-align:center;font-weight:700}
+.addb{width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:22px;display:grid;place-items:center}
+.addb:disabled{opacity:.2;cursor:default}
+.cart{padding:18px}
+.cart .line{display:flex;justify-content:space-between;gap:10px;padding:7px 0}
+.cart .empty{color:var(--sub);font-size:14px;padding:18px 0;text-align:center}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:700;font-size:18px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 65%,transparent);z-index:5}
+.cartbar .cta{max-width:420px;margin:0 auto}
+.methods{display:grid;gap:8px;margin:14px 0}
+.method{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-weight:600;font-size:15px}
+.method[aria-checked=true]{border-color:var(--blue);background:var(--blue-soft)}
+.method .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-left:auto;flex:none}
+.method[aria-checked=true] .dot{border:6px solid var(--blue)}
+.method small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.logo-b{width:34px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.note{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.spinner{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+
+<style>
+/* Ticket */
+.tk-wrap{display:grid;gap:20px;margin-top:18px}
+@media (min-width:960px){.tk-wrap{grid-template-columns:420px 1fr;align-items:start}}
+.ticket{overflow:hidden}
+.t-top{padding:24px 22px 20px;text-align:center}
+.t-code{font-size:56px;font-weight:800;letter-spacing:.14em;margin:8px 0 2px;padding-left:.14em}
+.perf{height:24px;position:relative;border-top:2px dashed var(--line)}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf::before{left:-13px}.perf::after{right:-13px}
+.t-bot{padding:0 22px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:116px;height:116px;padding:12px;background:#fff;border-radius:8px;box-sizing:content-box}
+.qr i{background:#1a1b1f}.qr i.w{background:transparent}
+.kv{font-size:14px}.kv div+div{margin-top:8px}.kv small{display:block;color:var(--sub);font-size:12px}
+.track{padding:20px}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:20px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--green)}
+.tl .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;color:#fff}
+.tl li.done .dot{background:var(--green);border-color:var(--green)}
+.tl li.now .dot{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.tl b{display:block;font-size:15px}.tl span{font-size:13px;color:var(--sub)}
+.danger{color:var(--red);font-weight:600;font-size:15px;padding:12px;display:block;width:100%;text-align:center}
+</style>
+
+<style>
+/* Hoja inferior / diálogo */
+.scrim{position:fixed;inset:0;background:rgba(10,12,20,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--surface);width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:24px;padding:20px 24px 24px;animation:pop .22s ease-out}.grab{display:none}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.96);opacity:0}}
+.pd-art{height:180px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px}.pd-art svg{width:120px;height:120px}
+.allerg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.sheet-x{float:right;width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:18px;display:grid;place-items:center}
+</style>
+
+<style>
+/* Tienda */
+.staff{display:grid;gap:24px;margin-top:18px}
+@media (min-width:960px){.staff{grid-template-columns:220px minmax(0,1fr);align-items:start}}
+.side{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+@media (min-width:960px){.side{flex-direction:column;position:sticky;top:84px}}
+.side button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px;color:var(--sub);white-space:nowrap}
+.side button svg{width:20px;height:20px;flex:none}
+.side button[aria-current=true]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.side .cnt{margin-left:auto;font-size:12px;background:var(--blue);color:#fff;border-radius:7px;padding:1px 7px}
+.side .store{display:none}
+@media (min-width:960px){.side .store{display:block;padding:0 14px 14px;font-size:13px;color:var(--sub)}.side .store b{display:block;color:var(--ink);font-size:15px}}
+.s-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.s-head h1{margin-top:0}
+.find{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;height:50px;min-width:min(100%,320px)}
+.find:focus-within{border-color:var(--blue)}
+.find svg{width:20px;height:20px;color:var(--sub);flex:none}
+.find input{border:0;background:transparent;color:var(--ink);font:600 17px Onest,system-ui,sans-serif;letter-spacing:.06em;width:100%;outline:none;text-transform:uppercase}
+.find input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+@media (min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:16px}
+.stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--sub)}
+.batches{display:grid;gap:16px;align-items:start}
+@media (min-width:1100px){.batches{grid-template-columns:1fr 1fr}}
+.batch-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.batch-h .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.batch-h .ic svg{width:22px;height:22px}
+.batch-h .when{margin-left:auto;text-align:right}
+.batch-h .when b{display:block;font-size:20px;font-weight:800}
+.bake{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 18px}
+.bake+.bake{border-top:1px solid var(--line)}
+.bake .tile{width:44px;height:44px;border-radius:12px}.bake .tile svg{width:32px;height:32px}
+.bake .sub{font-size:13px;color:var(--sub)}
+.num{text-align:right;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.num small{display:block;font-size:12px;font-weight:500;color:var(--sub);letter-spacing:0}
+.margin{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;margin-top:16px}
+.margin input{flex:1;min-width:140px;accent-color:var(--blue)}
+.margin b{min-width:46px;text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:10px;font-size:14px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.board{display:grid;gap:16px;margin-top:16px}
+@media (min-width:1100px){.board{grid-template-columns:repeat(3,1fr);align-items:start}}
+.col-h{display:flex;align-items:center;gap:8px;padding:0 4px 10px}
+.col-h .dotc{width:10px;height:10px;border-radius:50%}
+.col-h b{font-size:15px}.col-h span{margin-left:auto;font-size:13px;color:var(--sub)}
+.col{display:grid;gap:10px}
+.oc{padding:14px 16px;transition:box-shadow .2s}
+.oc.hit{box-shadow:0 0 0 3px var(--blue)}
+.oc-top{display:flex;align-items:center;gap:10px}
+.oc-top code{font:800 24px Onest,system-ui,sans-serif;letter-spacing:.1em}
+.oc-top .badge{margin-left:auto}
+.oc ul{list-style:none;margin:10px 0 12px;padding:0;font-size:15px}
+.oc li{display:flex;gap:10px;padding:3px 0}
+.oc li b{min-width:22px}
+.oc-f{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oc-f .who{font-size:14px;color:var(--sub)}
+.col-empty{border:1.5px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--sub);font-size:14px}
+.mob-cols{display:flex;gap:6px;margin-top:14px}
+@media (min-width:1100px){.mob-cols{display:none}}
+@media (max-width:1099px){.board .colwrap{display:none}.board .colwrap.show{display:block}}
+.ptable{overflow:hidden}
+.prow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 16px}
+.prow+.prow{border-top:1px solid var(--line)}
+.prow .tile{width:44px;height:44px;border-radius:12px}.prow .tile svg{width:32px;height:32px}
+.prow .ctl{display:flex;align-items:center;gap:14px}
+.mini{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:34px}
+.mini button{width:30px;height:32px;font-weight:700}.mini span{min-width:28px;text-align:center;font-weight:700;font-size:14px}
+.tog{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:.2s;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog[aria-checked=true]{background:var(--green)}.tog[aria-checked=true]::after{left:21px}
+.hbars{padding:8px 18px 18px}
+.hb{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.hb .tr{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.week{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 18px 0}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--sub)}
+.week i{width:100%;max-width:44px;background:var(--blue-soft);border-radius:8px 8px 4px 4px}
+.week div.today i{background:var(--blue)}
+.week b{color:var(--ink);font-size:13px}
+.two{display:grid;gap:16px;margin-top:16px}
+@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;transition:.2s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<style>
+/* Cómo funciona */
+.info-hero{display:grid;gap:24px;align-items:center;padding:28px 0 8px}
+@media (min-width:900px){.info-hero{grid-template-columns:1.1fr .9fr}}
+.info-hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
+.info-hero .lead{font-size:18px}
+.phones{display:flex;gap:14px;justify-content:center}
+.ph{width:150px;border-radius:28px;background:var(--ink);padding:8px}
+.ph-in{background:var(--bg);border-radius:21px;height:280px;padding:14px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.ph:last-child{transform:translateY(26px)}
+.ph-in .pr{display:flex;align-items:center;gap:7px;background:var(--surface);border-radius:10px;padding:6px}
+.ph-in .pr .tile{width:28px;height:28px;border-radius:8px}.ph-in .pr svg{width:20px;height:20px}
+.ph-in .pr i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.ph-in .big{margin-top:auto;background:var(--blue);border-radius:10px;height:30px}
+.ph-in .code{font:800 26px Onest,system-ui,sans-serif;letter-spacing:.12em;text-align:center;margin-top:40px}
+.ph-in .ok{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:20px auto 0}
+.ph-in .ok svg{width:18px;height:18px}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-weight:800;margin-bottom:12px}
+.steps.shop li::before{background:var(--butter-soft);color:#7a5a00}
+.steps p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.day{padding:6px 18px}
+.day-r{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0}
+.day-r+.day-r{border-top:1px solid var(--line)}
+.day-r time{font-weight:800;font-size:17px;white-space:nowrap}
+.day-r p{margin:2px 0 0;color:var(--sub);font-size:14px}
+@media (max-width:520px){.day-r{grid-template-columns:1fr;gap:2px}}
+.gains{display:grid;gap:12px}
+@media (min-width:700px){.gains{grid-template-columns:1fr 1fr}}
+.gain{padding:18px;display:flex;gap:14px}
+.gain .gi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--green-soft);color:var(--green)}
+.gain .gi svg{width:22px;height:22px}
+.gain p{margin:4px 0 0;color:var(--sub);font-size:14px}
+details{padding:0 18px}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--sub)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--sub);font-size:15px;max-width:70ch}
+.cta-band{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+</style>
+<div id="sheet"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS=[
+ {id:'nap',name:'Napolitana de chocolate',p:1.20,stock:30,on:true,tile:'#fbeedd',desc:'Hojaldre recién horneado relleno de crema de cacao.',al:['Gluten','Leche','Huevo','Soja']},
+ {id:'njq',name:'Napolitana jamón y queso',p:1.50,stock:20,on:true,tile:'#fff4d6',desc:'Hojaldre con jamón cocido y queso fundido.',al:['Gluten','Leche','Huevo']},
+ {id:'piz',name:'Porción de pizza',p:2.00,stock:24,on:true,tile:'#fde5e1',desc:'Masa fina con tomate, mozzarella y orégano.',al:['Gluten','Leche']},
+ {id:'cro',name:'Croissant',p:1.00,stock:30,on:true,tile:'#f8ecd9',desc:'Croissant de mantequilla, crujiente por fuera.',al:['Gluten','Leche','Huevo']},
+ {id:'ens',name:'Ensaïmada',p:1.40,stock:15,on:true,tile:'#f3eee6',desc:'Ensaïmada mallorquina con azúcar glas.',al:['Gluten','Huevo']},
+ {id:'don',name:'Donut',p:1.10,stock:20,on:true,tile:'#fde8ef',desc:'Donut glaseado con fideos de colores.',al:['Gluten','Leche','Soja']},
+];
+const SLOTS=[{id:'patio',name:'Patio',time:'10:55 – 11:25',ready:'10:40'},{id:'tarde',name:'Mediodía',time:'14:00 – 14:30',ready:'13:45'}];
+const STATUS={pagado:{t:'Por preparar',c:'var(--blue)'},listo:{t:'Listo para recoger',c:'var(--butter)'},entregado:{t:'Entregado',c:'var(--green)'},cancelado:{t:'Cancelado',c:'var(--red)'}};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const S=id=>SLOTS.find(s=>s.id===id)||SLOTS[0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=(id,bg)=>`<div class="tile" style="background:${bg};--tile:${bg}"><svg aria-hidden="true"><use href="#i-${id}"/></svg></div>`;
+const sum=items=>Object.entries(items).reduce((s,[id,q])=>s+P(id).p*q,0);
+const count=items=>Object.values(items).reduce((a,b)=>a+b,0);
+const plural=(n,a,b)=>n===1?a:b;
+function mkCode(){const c='ABCDEFGHJKLMNPRSTUVXYZ23456789';let s;do{s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)]}while(typeof orders!=='undefined'&&orders.some(o=>o.code===s));return s}
+function seed(){
+ const names=['Marta','Joan','Aina','Pau','Llucia','Biel','Maria','Toni','Xisca','Miquel','Laura','Guillem','Carla','Jaume','Neus','Sergi','Paula','Arnau','Júlia','Marc','Clara','Tomeu'];
+ const picks=[['nap','nap'],['piz'],['nap','cro'],['njq'],['piz','don'],['nap'],['ens'],['piz','piz'],['cro','nap'],['njq','don'],['nap'],['piz'],['don'],['nap','njq'],['cro'],['piz'],['nap'],['ens','cro'],['piz'],['nap','don'],['njq'],['nap']];
+ return names.map((n,i)=>{const items={};picks[i].forEach(id=>items[id]=(items[id]||0)+1);return{code:mkCode(),name:n,slot:i%5===0?'tarde':'patio',items,total:sum(items),status:i<5?'entregado':i<9?'listo':'pagado'}});
+}
+let orders=LS.get('bj3_orders',null);if(!orders){orders=[];orders=seed();LS.set('bj3_orders',orders)}
+const savedP=LS.get('bj3_products',null);if(savedP)savedP.forEach(s=>{const p=P(s.id);if(p){p.on=s.on;p.stock=s.stock}});
+let user=LS.get('bj3_user',null),seenIntro=LS.get('bj3_intro',false),cart={},slot='patio',pay='bizum',view='alumno',stab='plan',boardSlot='all',mobCol='pagado',openCode=null,margin=LS.get('bj3_margin',20),paying=false,query='',slide=0;
+const save=()=>LS.set('bj3_orders',orders);
+const saveP=()=>LS.set('bj3_products',PRODUCTS.map(p=>({id:p.id,on:p.on,stock:p.stock})));
+const live=()=>orders.filter(o=>o.status!=='cancelado');
+const ordered=id=>live().reduce((s,o)=>s+(o.items[id]||0),0);
+const left=id=>P(id).on?Math.max(0,P(id).stock-ordered(id)-(cart[id]||0)):0;
+const mine=()=>orders.filter(o=>o.mine);
+
+function toast(t){const el=document.getElementById('toast');el.textContent=tr(t);el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+function go(v){view=v;['alumno','tienda','info'].forEach(x=>document.getElementById('n-'+x).setAttribute('aria-pressed',x===v));closeSheet();render();scrollTo(0,0)}
+addEventListener('scroll',()=>document.getElementById('top').classList.toggle('scrolled',scrollY>4),{passive:true});
+function deadline(){const now=new Date(),d=new Date(now);d.setHours(9,0,0,0);let forDay='hoy';if(now>=d){d.setDate(d.getDate()+1);forDay='mañana'}
+ const ms=d-now,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return{forDay,txt:h?`${h} h ${m} min`:`${m} min`,frac:Math.min(1,ms/(24*36e5))}}
+
+function render(){const app=document.getElementById('app');
+ if(view==='tienda')app.innerHTML=staff();
+ else if(view==='info')app.innerHTML=info();
+ else if(!seenIntro)app.innerHTML=intro();
+ else if(!user)app.innerHTML=signup();
+ else if(openCode)app.innerHTML=ticket();
+ else app.innerHTML=menu();
+ if(view==='alumno'&&!seenIntro)bindSlides();
+ translateDom(app);
+}
+
+/* ---------- Alumno ---------- */
+const SLIDES=[
+ {art:'nap',bg:'#fbeedd',t:'Elige tu merienda antes de las 9:00',d:'Napolitanas, pizza, croissants y ensaïmadas recién hechas. Tú eliges, la tienda hornea lo justo.'},
+ {art:'phone',bg:'var(--blue-soft)',t:'Paga desde el móvil',d:'Con Bizum, tarjeta o saldo. Tu merienda queda pagada y reservada a tu nombre.'},
+ {art:'ticket',bg:'var(--butter-soft)',t:'Recoge sin hacer cola',d:'Enseña tu código en caja al salir al patio y llévatela. Así de simple.'}];
+function intro(){return`<div class="narrow intro">
+<div class="slides" id="slides">${SLIDES.map(s=>`<div class="slide"><div class="art" style="background:${s.bg}"><svg aria-hidden="true"><use href="#i-${s.art}"/></svg></div><h1>${s.t}</h1><p class="lead">${s.d}</p></div>`).join('')}</div>
+<div class="dots" id="dots">${SLIDES.map((_,i)=>`<i class="${i===slide?'on':''}"></i>`).join('')}</div>
+<button class="cta c" id="introBtn" onclick="nextSlide()">${slide<2?'Siguiente':'Empezar'}</button>
+<button class="link" style="display:block;margin:16px auto 0" onclick="finishIntro()">Saltar</button></div>`}
+function bindSlides(){const el=document.getElementById('slides');if(!el)return;el.scrollLeft=slide*el.clientWidth;el.onscroll=()=>{if(Date.now()<(bindSlides.lock||0))return;const i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slide){slide=i;document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));document.getElementById('introBtn').textContent=tr(i<2?'Siguiente':'Empezar')}}}
+function nextSlide(){if(slide>=2)return finishIntro();slide++;bindSlides.lock=Date.now()+600;document.querySelectorAll('#dots i').forEach((x,j)=>x.classList.toggle('on',j===slide));document.getElementById('introBtn').textContent=tr(slide<2?'Siguiente':'Empezar');const el=document.getElementById('slides');el.scrollTo({left:slide*el.clientWidth,behavior:'smooth'})}
+function finishIntro(){seenIntro=true;LS.set('bj3_intro',true);render()}
+
+function signup(){return`<div class="narrow">
+<h1>Crea tu cuenta</h1><p class="lead">Solo la primera vez. Después encargas en unos segundos.</p>
+<form onsubmit="event.preventDefault();user={name:this.n.value.trim(),mail:this.m.value.trim(),saldo:0};LS.set('bj3_user',user);render()" style="margin-top:20px">
+<label class="field"><span>Nombre</span><input name="n" required autocomplete="given-name" placeholder="Aina"></label>
+<label class="field"><span>Correo electrónico</span><input name="m" type="email" required autocomplete="email" placeholder="aina@correo.com"></label>
+<div style="margin-top:22px"><button class="cta c">Crear cuenta</button></div></form>
+<p class="foot">Prototipo para presentación. Los pagos son simulados.</p></div>`}
+
+function cartPanel(compact){const n=count(cart);return`<div class="panel cart"><h2>Tu encargo</h2>
+${n?Object.entries(cart).map(([id,q])=>`<div class="line"><span>${q} × ${P(id).name}</span><span class="tn">${eur(P(id).p*q)}</span></div>`).join('')+`<div class="line total"><span>Total</span><span class="tn">${eur(sum(cart))}</span></div><p class="small" style="margin:6px 0 14px">Recogida en ${S(slot).name.toLowerCase()}, de ${S(slot).time.replace(' – ',' a ')}</p><button class="cta c" onclick="openPay()">Pagar ${eur(sum(cart))}</button>`:`<p class="empty">Añade algo del horno para empezar tu encargo.</p>`}</div>`}
+
+function menu(){Object.keys(cart).forEach(id=>{if(!P(id).on)delete cart[id]});const dl=deadline(),n=count(cart),C=2*Math.PI*15;
+ const act=mine().filter(o=>o.status==='pagado'||o.status==='listo').slice(-1)[0];
+ const last=mine().filter(o=>o.status==='entregado'||o.status==='cancelado').slice(-1)[0]||(!act&&mine().slice(-1)[0]);
+ return`<div class="shop-grid"><div>
+<h1>Hola, ${esc(user.name)}</h1><p class="lead">¿Qué te guardamos para ${dl.forDay}?${user.saldo>0?` <span class="badge g tn">Saldo ${eur(user.saldo)}</span>`:''}</p>
+${act?`<button class="status-card" onclick="openCode='${act.code}';render();scrollTo(0,0)"><div><small>${act.status==='listo'?'Ya puedes recogerlo':'Encargo pagado'}</small>${act.status==='listo'?'Tu merienda está lista':'Ver estado y código'}</div><code>${act.code}</code></button>`:''}
+${last?`<button class="panel again" onclick="reorder('${last.code}')"><div class="stack">${Object.keys(last.items).map(id=>ico(id,P(id).tile)).join('')}</div><div style="margin-left:6px"><b style="display:block;font-size:15px">Repetir mi último encargo</b><span class="small">${Object.entries(last.items).map(([id,q])=>`${q} × ${P(id).name}`).join(', ')}</span></div></button>`:''}
+<div class="panel deadline"><svg class="ring" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="19" cy="19" r="15" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-dl.frac)}" transform="rotate(-90 19 19)"/></svg><div><b>Quedan ${dl.txt} para encargar</b><span>Los encargos de ${dl.forDay} se cierran a las 9:00</span></div></div>
+<section class="sec"><div class="sec-h"><h2>Recogida</h2></div><div class="slots">${SLOTS.map(s=>`<button class="slot" aria-pressed="${s.id===slot}" onclick="slot='${s.id}';render()"><b>${s.name}</b><span class="tn">${s.time}</span></button>`).join('')}</div></section>
+<section class="sec"><div class="sec-h"><h2>Del horno</h2><small>Toca un producto para ver los alérgenos</small></div>
+<div class="panel menu">${PRODUCTS.map(p=>{const l=left(p.id),q=cart[p.id]||0;return`<div class="item" role="button" tabindex="0" onclick="openProduct('${p.id}')" onkeydown="if(event.key==='Enter')openProduct('${p.id}')">${ico(p.id,p.tile)}
+<div><b>${p.name}</b><span class="price tn">${eur(p.p)}</span> ${!p.on||(l===0&&!q)?'<span class="badge">Agotado</span>':l<=5?`<span class="badge y">Quedan ${l}</span>`:''}</div>
+<div onclick="event.stopPropagation()">${q?`<div class="step"><button aria-label="Quitar uno" onclick="add('${p.id}',-1)">−</button><span class="tn">${q}</span><button aria-label="Añadir uno" onclick="add('${p.id}',1)" ${l?'':'disabled'}>+</button></div>`:`<button class="addb" aria-label="Añadir ${p.name}" onclick="add('${p.id}',1)" ${l?'':'disabled'}>+</button>`}</div></div>`}).join('')}</div></section>
+<p class="foot">Prototipo para presentación. Precios de ejemplo y pagos simulados.<br><button class="link" style="font-size:12px;margin-top:6px" onclick="logout()">Cambiar de alumno</button></p>
+</div><aside class="aside">${cartPanel()}</aside></div>
+${n?`<div class="cartbar"><button class="cta" onclick="openPay()"><span><span class="n tn">${n}</span>Revisar encargo</span><em class="tn" style="font-style:normal">${eur(sum(cart))}</em></button></div>`:''}`}
+function logout(){user=null;cart={};openCode=null;LS.set('bj3_user',null);render();scrollTo(0,0)}
+function add(id,d){if(d>0&&left(id)<=0)return;cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];closeSheet();render()}
+function reorder(code){const o=orders.find(x=>x.code===code);cart={};let miss=0;Object.entries(o.items).forEach(([id,q])=>{const k=Math.min(q,left(id));if(k)cart[id]=k;if(k<q)miss++});slot=o.slot;render();toast(miss?'Algún producto ya no queda; revisa tu encargo':'Hemos añadido tu último encargo')}
+function openProduct(id){const p=P(id),l=left(id),q=cart[id]||0;sheet(`<button class="sheet-x" aria-label="Cerrar" onclick="closeSheet()">×</button>
+<div class="pd-art" style="background:${p.tile};--tile:${p.tile}"><svg aria-hidden="true"><use href="#i-${id}"/></svg></div>
+<h2>${p.name}</h2><p class="lead" style="margin-top:6px">${p.desc}</p>
+<p class="small" style="margin:14px 0 0">Alérgenos</p><div class="allerg">${p.al.map(a=>`<span class="badge">${a}</span>`).join('')}</div>
+<button class="cta" onclick="add('${id}',1)" ${l?'':'disabled'}><span>${q?`Añadir otra (tienes ${q})`:'Añadir al encargo'}</span><em style="font-style:normal" class="tn">${eur(p.p)}</em></button>`)}
+
+const METHODS=[{id:'bizum',name:'Bizum',c:'#05c3b6',t:'B'},{id:'card',name:'Tarjeta o Apple Pay',c:'#1a1b1f',t:'••'},{id:'wallet',name:'Saldo de la app',c:'#2347d6',t:'€'}];
+function openPay(){paying=false;drawPay()}
+function drawPay(){const t=sum(cart),s=S(slot),sal=user.saldo||0;if(pay==='wallet'&&sal<t)pay='bizum';sheet(`
+<button class="sheet-x" aria-label="Cerrar" onclick="if(!paying)closeSheet()">×</button><h2>Confirma y paga</h2>
+<div class="cart" style="padding:12px 0 0">${Object.entries(cart).map(([id,q])=>`<div class="line"><span>${q} × ${P(id).name}</span><span class="tn">${eur(P(id).p*q)}</span></div>`).join('')}<div class="line total"><span>Total</span><span class="tn">${eur(t)}</span></div></div>
+<p class="small" style="margin:4px 0 0">Recogida en ${s.name.toLowerCase()}, de ${s.time.replace(' – ',' a ')}</p>
+<div class="methods" role="radiogroup" aria-label="Forma de pago">${METHODS.map(m=>{const dis=m.id==='wallet'&&sal<t;return`<button class="method" role="radio" aria-checked="${pay===m.id}" ${dis?'disabled style="opacity:.45"':''} onclick="pay='${m.id}';drawPay()"><span class="logo-b" style="background:${m.c}">${m.t}</span><span>${m.name}${m.id==='wallet'?`<small class="tn">Disponible: ${eur(sal)}</small>`:''}</span><span class="dot"></span></button>`}).join('')}</div>
+<button class="cta c" onclick="doPay()" ${paying?'disabled':''}>${paying?'<span class="spinner"></span>':`Pagar ${eur(t)}`}</button>
+<p class="note">Simulación: no se realiza ningún cobro. Puedes cancelar hasta las 9:00.</p>`)}
+function doPay(){paying=true;drawPay();setTimeout(()=>{const t=sum(cart);if(pay==='wallet'){user.saldo=Math.round((user.saldo-t)*100)/100;LS.set('bj3_user',user)}
+ const o={code:mkCode(),name:user.name,slot,items:{...cart},total:t,status:'pagado',mine:true};orders.push(o);save();cart={};openCode=o.code;paying=false;closeSheet();render();scrollTo(0,0)},1200)}
+
+/* QR real (versión 1, corrección L): se puede escanear con cualquier lector */
+function qrMatrix(text){const N=21,M=[],F=[];for(let y=0;y<N;y++){M.push(Array(N).fill(false));F.push(Array(N).fill(false))}
+ const set=(x,y,v)=>{M[y][x]=v;F[y][x]=true};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if((x<9&&y<9)||(x>12&&y<9)||(x<9&&y>12)||x===6||y===6)F[y][x]=true;
+ for(let i=0;i<N;i++){M[6][i]=i%2===0;M[i][6]=i%2===0}
+ [[3,3],[17,3],[3,17]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<N&&y>=0&&y<N)M[y][x]=d!==2&&d!==4}});
+ const bytes=[...new TextEncoder().encode(text)],bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));put(0,Math.min(4,152-bits.length));while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));for(let p=0xEC;data.length<19;p^=0xEC^0x11)data.push(p);
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ const div=Array(7).fill(0);div[6]=1;let root=1;for(let i=0;i<7;i++){for(let j=0;j<7;j++){div[j]=mul(div[j],root);if(j+1<7)div[j]^=div[j+1]}root=mul(root,2)}
+ const ec=Array(7).fill(0);data.forEach(b=>{const f=b^ec.shift();ec.push(0);div.forEach((c,i)=>ec[i]^=mul(c,f))});
+ const all=data.concat(ec);let k=0;
+ for(let r=N-1;r>=1;r-=2){if(r===6)r=5;for(let v=0;v<N;v++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)===0?N-1-v:v;if(!F[y][x]){M[y][x]=k<all.length*8&&((all[k>>>3]>>>(7-(k&7)))&1)===1;k++;if((x+y)%2===0)M[y][x]=!M[y][x]}}}
+ let rem=8;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);const fb=((8<<10)|rem)^0x5412,g=i=>((fb>>>i)&1)===1;
+ for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+ for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true);
+ return M}
+function qr(code){return qrMatrix(code).flat().map(on=>on?'<i></i>':'<i class="w"></i>').join('')}
+function ticket(){const o=orders.find(x=>x.code===openCode);if(!o){openCode=null;return menu()}const s=S(o.slot),dl=deadline();
+ const idx=o.status==='pagado'?0:o.status==='listo'?2:o.status==='entregado'?3:-1;
+ const steps=[['Pagado','Tu encargo está reservado a tu nombre'],['En el horno',`La tienda lo prepara para las ${s.ready}`],['Listo para recoger',`${s.name}, de ${s.time.replace(' – ',' a ')}`],['Entregado','¡Que aproveche!']];
+ const head=o.status==='cancelado'?'Encargo cancelado':o.status==='entregado'?'Encargo entregado':o.status==='listo'?'Listo. Te esperamos en caja.':'Pagado. Te lo guardamos.';
+ return`<button class="link" style="margin-top:18px" onclick="openCode=null;render()">← Volver al menú</button>
+<div class="tk-wrap"><div class="panel ticket"><div class="t-top">
+<h2>${head}</h2><div class="t-code tn" style="${o.status==='cancelado'?'text-decoration:line-through;color:var(--sub)':''}">${o.code}</div>
+<p class="small">${o.status==='cancelado'?`Te hemos devuelto ${eur(o.total)} al saldo`:'Enseña este código en caja'}</p></div>
+<div class="perf"></div><div class="t-bot"><div class="qr" aria-hidden="true">${qr(o.code)}</div>
+<div class="kv"><div><small>Recogida</small>${s.name}, ${s.time}</div><div><small>Encargo</small>${Object.entries(o.items).map(([id,q])=>`${q} × ${P(id).name}`).join('<br>')}</div><div><small>Pagado</small><span class="tn">${eur(o.total)}</span></div></div></div></div>
+${o.status==='cancelado'?'':`<div class="panel track"><h2>Estado del encargo</h2><ol class="tl">${steps.map((x,i)=>{const done=i<idx||(i===idx&&(i===0||i===3)),now=i===idx&&!done||(i===idx+1&&idx===0);return`<li class="${i<=idx?'done':''} ${i===idx+1&&idx<3?'now':''}"><div class="dot">${i<=idx?'<svg width="16" height="16"><use href="#i-check"/></svg>':''}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`}).join('')}</ol>
+${o.status==='pagado'?`<button class="danger" onclick="cancelOrder('${o.code}')">Cancelar encargo</button><p class="small" style="text-align:center;margin:0">Puedes cancelar hasta las 9:00. El importe vuelve a tu saldo.</p>`:''}</div>`}</div>
+<p class="foot">Para la demo: abre la vista Tienda, marca este encargo como listo y vuelve aquí para ver cómo cambia el estado.</p>`}
+function cancelOrder(code){sheet(`<h2>¿Cancelar el encargo ${code}?</h2><p class="lead" style="margin:8px 0 18px">Te devolvemos el importe al saldo de la app para tu próximo encargo.</p>
+<button class="cta c" style="background:var(--red)" onclick="confirmCancel('${code}')">Cancelar encargo</button><button class="link" style="display:block;margin:14px auto 0" onclick="closeSheet()">Mantener encargo</button>`)}
+function confirmCancel(code){const o=orders.find(x=>x.code===code);o.status='cancelado';save();user.saldo=Math.round(((user.saldo||0)+o.total)*100)/100;LS.set('bj3_user',user);closeSheet();render();toast(`Encargo cancelado. ${eur(o.total)} devueltos al saldo`)}
+
+function sheet(html){const el=document.getElementById('sheet');el.innerHTML=`<div class="scrim" onclick="if(event.target===this&&!paying)closeSheet()"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;translateDom(el)}
+function closeSheet(){document.getElementById('sheet').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!paying)closeSheet()});
+
+/* ---------- Tienda ---------- */
+function staff(){const pend=live().filter(o=>o.status==='pagado').length;const tabs=[['plan','Qué hornear','oven'],['encargos','Encargos','list'],['productos','Productos','box'],['resumen','Resumen','chart']];
+ return`<div class="staff"><nav class="side" aria-label="Panel de tienda"><div class="store"><b>Tienda de Artà</b>Panel del personal</div>
+${tabs.map(([k,t,i])=>`<button aria-current="${stab===k}" onclick="stab='${k}';render()"><svg aria-hidden="true"><use href="#i-${i}"/></svg>${t}${k==='encargos'&&pend?`<span class="cnt tn">${pend}</span>`:''}</button>`).join('')}</nav>
+<div>${stab==='plan'?plan():stab==='encargos'?board():stab==='productos'?prods():summary()}</div></div>`}
+
+function plan(){const dl=deadline(),units=PRODUCTS.reduce((s,p)=>s+ordered(p.id),0);
+ const batch=s=>{const rows=PRODUCTS.map(p=>{const o=live().filter(x=>x.slot===s.id).reduce((a,x)=>a+(x.items[p.id]||0),0),x=Math.ceil(o*margin/100);return{p,o,x,t:o+x}}).filter(r=>r.t>0);const tot=rows.reduce((a,r)=>a+r.t,0);
+  return`<div class="panel"><div class="batch-h"><div class="ic" style="background:${s.id==='patio'?'var(--blue-soft)':'var(--butter-soft)'};color:${s.id==='patio'?'var(--blue)':'#7a5a00'}"><svg><use href="#i-oven"/></svg></div><div><h3>Hornada de ${s.name.toLowerCase()}</h3><span class="small">Recogida de ${s.time.replace(' – ',' a ')}</span></div><div class="when"><span class="small">Listo antes de</span><b class="tn">${s.ready}</b></div></div>
+${rows.length?rows.map(r=>`<div class="bake">${ico(r.p.id,r.p.tile)}<div><b style="font-weight:600">${r.p.name}</b><div class="sub tn">${r.o} ${plural(r.o,'encargada','encargadas')} + ${r.x} de margen</div></div><div class="num tn">${r.t}<small>${plural(r.t,'pieza','piezas')}</small></div></div>`).join(''):'<div class="bake"><span class="small" style="grid-column:1/-1">Sin encargos para esta hornada.</span></div>'}
+<div class="bake" style="background:var(--bg);border-radius:0 0 20px 20px"><span></span><b>Total de la hornada</b><div class="num tn" style="font-size:22px">${tot}</div></div></div>`};
+ return`<div class="s-head"><div><h1>Qué hornear ${dl.forDay}</h1><p class="lead">Lo encargado y pagado, más un margen para quien compre sin encargo. Los encargos se cierran a las 9:00.</p></div></div>
+<div class="stats"><div class="panel stat"><b class="tn">${live().length}</b><span>encargos</span></div><div class="panel stat"><b class="tn">${units}</b><span>piezas pagadas</span></div><div class="panel stat"><b class="tn">${Math.round(live().reduce((s,o)=>s+o.total,0))} €</b><span>cobrado por adelantado</span></div><div class="panel stat"><b class="tn">${margin} %</b><span>margen sin encargo</span></div></div>
+<label class="panel margin"><b style="min-width:auto">Margen para venta sin encargo</b><input type="range" min="0" max="60" step="5" value="${margin}" oninput="margin=+this.value;LS.set('bj3_margin',margin);render()"><b class="tn">${margin} %</b><span class="small" style="flex-basis:100%">Súbelo los días con más movimiento. Con el tiempo, el histórico de ventas sugerirá este número.</span></label>
+<div class="batches sec">${SLOTS.map(batch).join('')}</div>`}
+
+function board(){const q=query.trim().toUpperCase();const list=live().filter(o=>boardSlot==='all'||o.slot===boardSlot);
+ const exact=q.length===4&&list.find(o=>o.code===q);
+ const cols=['pagado','listo','entregado'];
+ const card=o=>`<div class="panel oc ${exact&&exact.code===o.code?'hit':''}" id="oc-${o.code}"><div class="oc-top"><code class="tn">${o.code}</code><span class="badge ${o.slot==='patio'?'b':'y'}">${S(o.slot).name}</span></div>
+<ul>${Object.entries(o.items).map(([id,n])=>`<li><b class="tn">${n}×</b>${P(id).name}</li>`).join('')}</ul>
+<div class="oc-f"><span class="who">${esc(o.name)}</span>${o.status==='pagado'?`<button class="btn2" onclick="setSt('${o.code}','listo')">Marcar listo</button>`:o.status==='listo'?`<button class="btn-dark" onclick="setSt('${o.code}','entregado')">Entregar</button>`:`<button class="link" style="font-size:14px" onclick="setSt('${o.code}','listo')">Deshacer</button>`}</div></div>`;
+ return`<div class="s-head"><div><h1>Encargos</h1><p class="lead">Escribe el código que enseña el alumno para encontrar su encargo al momento.</p></div>
+<label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="find" maxlength="4" placeholder="Código del alumno" value="${esc(query)}" oninput="query=this.value;render();const f=document.getElementById('find');f.focus();f.setSelectionRange(f.value.length,f.value.length)" aria-label="Código del alumno"></label></div>
+${q&&q.length===4?(exact?`<div class="panel" style="padding:16px 18px;margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-color:var(--blue)"><div><b>${esc(exact.name)}</b> <span class="small">${Object.entries(exact.items).map(([id,n])=>`${n} × ${P(id).name}`).join(', ')}</span></div><span style="margin-left:auto"></span>${exact.status==='entregado'?'<span class="badge g">Ya entregado</span>':`<button class="btn-dark" style="padding:12px 18px;font-size:15px" onclick="setSt('${exact.code}','entregado');query='';render()">Entregar ${exact.code}</button>`}</div>`:`<p class="small" style="margin-top:14px">No hay ningún encargo con el código ${esc(q)}. Revisa que esté bien escrito.</p>`):''}
+<div class="chips sec" style="margin-top:18px">${[['all','Todas las recogidas'],['patio','Patio'],['tarde','Mediodía']].map(([k,t])=>`<button class="chip" aria-pressed="${boardSlot===k}" onclick="boardSlot='${k}';render()">${t}</button>`).join('')}</div>
+<div class="mob-cols chips">${cols.map(c=>`<button class="chip" aria-pressed="${mobCol===c}" onclick="mobCol='${c}';render()">${STATUS[c].t} <span class="tn">${list.filter(o=>o.status===c).length}</span></button>`).join('')}</div>
+<div class="board">${cols.map(c=>{const l=list.filter(o=>o.status===c);return`<div class="colwrap ${mobCol===c?'show':''}"><div class="col-h"><i class="dotc" style="background:${STATUS[c].c}"></i><b>${STATUS[c].t}</b><span class="tn">${l.length}</span></div><div class="col">${l.length?l.map(card).join(''):`<div class="col-empty">${c==='pagado'?'Todo preparado. No queda nada pendiente.':c==='listo'?'Marca encargos como listos cuando salgan del horno.':'Aquí aparecen los encargos entregados.'}</div>`}</div></div>`}).join('')}</div>
+<button class="link" style="display:block;margin:28px auto 0" onclick="resetDemo()">Reiniciar datos de la demo</button><p class="foot" style="margin-top:8px">Encargos de ejemplo con nombres inventados.</p>`}
+function setSt(code,s){const o=orders.find(x=>x.code===code);o.status=s;save();toast(s==='entregado'?`Encargo ${code} entregado`:`Encargo ${code} listo para recoger`);render()}
+
+function prods(){return`<div class="s-head"><div><h1>Productos</h1><p class="lead">Elige qué se puede encargar y cuántas piezas como máximo al día. Los cambios se ven al momento en la app de los alumnos.</p></div></div>
+<div class="panel ptable sec">${PRODUCTS.map(p=>`<div class="prow">${ico(p.id,p.tile)}<div><b style="font-weight:600">${p.name}</b><div class="small tn">${eur(p.p)}, ${ordered(p.id)} de ${p.stock} encargadas</div></div>
+<div class="ctl"><div class="mini" aria-label="Máximo diario"><button onclick="stock('${p.id}',-5)" aria-label="Menos">−</button><span class="tn">${p.stock}</span><button onclick="stock('${p.id}',5)" aria-label="Más">+</button></div>
+<button class="tog" role="switch" aria-checked="${p.on}" aria-label="Disponible: ${p.name}" onclick="P('${p.id}').on=!P('${p.id}').on;saveP();render();toast(P('${p.id}').on?'${p.name} disponible':'${p.name} retirado del menú')"></button></div></div>`).join('')}</div>
+<p class="small" style="margin-top:10px">El número es el máximo de piezas que se pueden encargar al día. El interruptor quita el producto del menú.</p>`}
+function stock(id,d){const p=P(id);p.stock=Math.max(ordered(id),Math.max(0,p.stock+d));saveP();render()}
+
+function summary(){const l=live(),done=l.filter(o=>o.status==='entregado').length,units=PRODUCTS.reduce((s,p)=>s+ordered(p.id),0);
+ const rank=PRODUCTS.map(p=>({p,n:ordered(p.id)})).sort((a,b)=>b.n-a.n),mx=Math.max(...rank.map(r=>r.n),1);
+ const days=[['Lun',31],['Mar',27],['Mié',36],['Jue',29],['Hoy',units]],dm=Math.max(...days.map(d=>d[1]));
+ return`<div class="s-head"><div><h1>Resumen</h1><p class="lead">Cómo va el día y qué se vende más. Sirve para ajustar el horneado de las próximas semanas.</p></div></div>
+<div class="stats"><div class="panel stat"><b class="tn">${Math.round(l.reduce((s,o)=>s+o.total,0))} €</b><span>cobrado por adelantado</span></div><div class="panel stat"><b class="tn">${done} de ${l.length}</b><span>encargos entregados</span></div><div class="panel stat"><b class="tn">${(l.reduce((s,o)=>s+o.total,0)/Math.max(l.length,1)).toFixed(2).replace('.',',')} €</b><span>gasto medio</span></div><div class="panel stat"><b class="tn">${orders.filter(o=>o.status==='cancelado').length}</b><span>cancelados antes de las 9:00</span></div></div>
+<div class="two"><div class="panel"><div class="batch-h"><h3>Lo más encargado hoy</h3></div><div class="hbars">${rank.map(r=>`<div class="hb"><span>${r.p.name}</span><div class="tr"><i style="width:${r.n/mx*100}%"></i></div><b class="tn" style="text-align:right">${r.n}</b></div>`).join('')}</div></div>
+<div class="panel"><div class="batch-h"><h3>Piezas encargadas por día</h3><span class="small" style="margin-left:auto">Días anteriores de ejemplo</span></div><div class="week">${days.map(([d,n],i)=>`<div class="${i===4?'today':''}"><b class="tn">${n}</b><i style="height:${n/dm*100}%"></i>${d}</div>`).join('')}</div><div style="height:16px"></div></div></div>`}
+function resetDemo(){orders=[];orders=seed();save();cart={};openCode=null;query='';toast('Datos de la demo reiniciados');render()}
+
+
+/* ---------- Idioma (ES / CA) ---------- */
+let lang=LS.get('bj3_lang',null)||((navigator.language||'').toLowerCase().startsWith('ca')?'ca':'es');
+const CA={
+'Alumno':'Alumne','Tienda':'Botiga','Cómo funciona':'Com funciona','Ayuda':'Ajuda',
+'Elige tu merienda antes de las 9:00':'Tria el teu berenar abans de les 9:00',
+'Napolitanas, pizza, croissants y ensaïmadas recién hechas. Tú eliges, la tienda hornea lo justo.':'Napolitanes, pizza, croissants i ensaïmades acabats de fer. Tu tries i la botiga enforna el just.',
+'Paga desde el móvil':'Paga des del mòbil',
+'Con Bizum, tarjeta o saldo. Tu merienda queda pagada y reservada a tu nombre.':'Amb Bizum, targeta o saldo. El teu berenar queda pagat i reservat al teu nom.',
+'Recoge sin hacer cola':'Recull-lo sense fer cua',
+'Enseña tu código en caja al salir al patio y llévatela. Así de simple.':"Mostra el teu codi a la caixa quan surts al pati i emporta-te'l. Així de senzill.",
+'Siguiente':'Següent','Empezar':'Començar','Saltar':'Ometre',
+'Crea tu cuenta':'Crea el teu compte','Solo la primera vez. Después encargas en unos segundos.':'Només la primera vegada. Després encarregues en pocs segons.',
+'Nombre':'Nom','Correo electrónico':'Correu electrònic','Crear cuenta':'Crear compte','aina@correo.com':'aina@correu.com',
+'Prototipo para presentación. Los pagos son simulados.':'Prototip per a presentació. Els pagaments són simulats.',
+'Ya puedes recogerlo':'Ja el pots recollir','Encargo pagado':'Encàrrec pagat','Tu merienda está lista':'El teu berenar està llest','Ver estado y código':'Veure estat i codi',
+'Repetir mi último encargo':'Repetir el meu darrer encàrrec',
+'Recogida':'Recollida','Patio':'Pati','Mediodía':'Migdia','Del horno':'Del forn',
+'Toca un producto para ver los alérgenos':"Toca un producte per veure'n els al·lèrgens",'Agotado':'Esgotat',
+'Prototipo para presentación. Precios de ejemplo y pagos simulados.':"Prototip per a presentació. Preus d'exemple i pagaments simulats.",
+'Tu encargo':'El teu encàrrec','Añade algo del horno para empezar tu encargo.':'Afegeix alguna cosa del forn per començar el teu encàrrec.',
+'Revisar encargo':"Revisar l'encàrrec",
+'Hojaldre recién horneado relleno de crema de cacao.':"Pasta de full acabada d'enfornar, farcida de crema de cacau.",
+'Hojaldre con jamón cocido y queso fundido.':'Pasta de full amb pernil dolç i formatge fos.',
+'Masa fina con tomate, mozzarella y orégano.':'Massa fina amb tomàquet, mozzarella i orenga.',
+'Croissant de mantequilla, crujiente por fuera.':'Croissant de mantega, cruixent per fora.',
+'Ensaïmada mallorquina con azúcar glas.':'Ensaïmada mallorquina amb sucre de llustre.',
+'Donut glaseado con fideos de colores.':'Dònut glacejat amb fideus de colors.',
+'Alérgenos':'Al·lèrgens','Leche':'Llet','Huevo':'Ou','Añadir al encargo':"Afegir a l'encàrrec",
+'Confirma y paga':'Confirma i paga','Tarjeta o Apple Pay':'Targeta o Apple Pay','Saldo de la app':"Saldo de l'app",
+'Simulación: no se realiza ningún cobro. Puedes cancelar hasta las 9:00.':'Simulació: no es fa cap cobrament. Pots cancel·lar fins a les 9:00.',
+'← Volver al menú':'← Tornar al menú','Encargo cancelado':'Encàrrec cancel·lat','Encargo entregado':'Encàrrec lliurat',
+'Listo. Te esperamos en caja.':"Llest. T'esperem a la caixa.",'Pagado. Te lo guardamos.':"Pagat. Te'l guardem.",
+'Enseña este código en caja':'Mostra aquest codi a la caixa','Encargo':'Encàrrec','Pagado':'Pagat',
+'Estado del encargo':"Estat de l'encàrrec",'Tu encargo está reservado a tu nombre':'El teu encàrrec està reservat al teu nom',
+'En el horno':'Al forn','Listo para recoger':'Llest per recollir','Entregado':'Lliurat','¡Que aproveche!':'Bon profit!',
+'Cancelar encargo':"Cancel·lar l'encàrrec",'Puedes cancelar hasta las 9:00. El importe vuelve a tu saldo.':"Pots cancel·lar fins a les 9:00. L'import torna al teu saldo.",
+'Para la demo: abre la vista Tienda, marca este encargo como listo y vuelve aquí para ver cómo cambia el estado.':"Per a la demo: obre la vista Botiga, marca aquest encàrrec com a llest i torna aquí per veure com canvia l'estat.",
+'Te devolvemos el importe al saldo de la app para tu próximo encargo.':"Et retornem l'import al saldo de l'app per al teu proper encàrrec.",
+'Mantener encargo':"Mantenir l'encàrrec",
+'Algún producto ya no queda; revisa tu encargo':'Algun producte ja no queda; revisa el teu encàrrec','Hemos añadido tu último encargo':'Hem afegit el teu darrer encàrrec',
+'Datos de la demo reiniciados':'Dades de la demo reiniciades',
+'Tienda de Artà':"Botiga d'Artà",'Panel del personal':'Tauler del personal','Qué hornear':'Què enfornar','Encargos':'Encàrrecs','Productos':'Productes','Resumen':'Resum',
+'Lo encargado y pagado, más un margen para quien compre sin encargo. Los encargos se cierran a las 9:00.':"El que s'ha encarregat i pagat, més un marge per a qui compri sense encàrrec. Els encàrrecs es tanquen a les 9:00.",
+'encargos':'encàrrecs','piezas pagadas':'peces pagades','cobrado por adelantado':'cobrat per avançat','margen sin encargo':'marge sense encàrrec',
+'Margen para venta sin encargo':'Marge per a venda sense encàrrec',
+'Súbelo los días con más movimiento. Con el tiempo, el histórico de ventas sugerirá este número.':"Puja'l els dies amb més moviment. Amb el temps, l'històric de vendes suggerirà aquest número.",
+'Hornada de patio':'Fornada del pati','Hornada de mediodía':'Fornada del migdia','Listo antes de':'Llest abans de','pieza':'peça','piezas':'peces',
+'Sin encargos para esta hornada.':"No hi ha encàrrecs per a aquesta fornada.",'Total de la hornada':'Total de la fornada',
+'Escribe el código que enseña el alumno para encontrar su encargo al momento.':"Escriu el codi que mostra l'alumne per trobar el seu encàrrec a l'instant.",
+'Código del alumno':"Codi de l'alumne",'Ya entregado':'Ja lliurat','Todas las recogidas':'Totes les recollides','Por preparar':'Per preparar',
+'Todo preparado. No queda nada pendiente.':'Tot preparat. No queda res pendent.','Marca encargos como listos cuando salgan del horno.':'Marca els encàrrecs com a llests quan surtin del forn.',
+'Aquí aparecen los encargos entregados.':'Aquí apareixen els encàrrecs lliurats.','Marcar listo':'Marcar llest','Entregar':'Lliurar','Deshacer':'Desfer',
+'Reiniciar datos de la demo':'Reiniciar dades de la demo','Encargos de ejemplo con nombres inventados.':"Encàrrecs d'exemple amb noms inventats.",
+'Elige qué se puede encargar y cuántas piezas como máximo al día. Los cambios se ven al momento en la app de los alumnos.':"Tria què es pot encarregar i quantes peces com a màxim al dia. Els canvis es veuen a l'instant a l'app dels alumnes.",
+'El número es el máximo de piezas que se pueden encargar al día. El interruptor quita el producto del menú.':"El número és el màxim de peces que es poden encarregar al dia. L'interruptor treu el producte del menú.",
+'Cómo va el día y qué se vende más. Sirve para ajustar el horneado de las próximas semanas.':"Com va el dia i què es ven més. Serveix per ajustar les fornades de les properes setmanes.",
+'encargos entregados':'encàrrecs lliurats','gasto medio':'despesa mitjana','cancelados antes de las 9:00':'cancel·lats abans de les 9:00',
+'Lo más encargado hoy':'El més encarregat avui','Piezas encargadas por día':'Peces encarregades per dia','Días anteriores de ejemplo':"Dies anteriors d'exemple",
+'Lun':'Dl','Mar':'Dt','Mié':'Dc','Jue':'Dj','Hoy':'Avui',
+'Merienda encargada, hornada justa':'Berenar encarregat, fornada justa',
+'Berenar Ja permite a los alumnos encargar y pagar su merienda antes de las 9:00. La tienda sabe exactamente qué hornear, cobra por adelantado y entrega sin colas a la hora del patio.':"Berenar Ja permet als alumnes encarregar i pagar el berenar abans de les 9:00. La botiga sap exactament què ha d'enfornar, cobra per avançat i lliura sense cues a l'hora del pati.",
+'Probar como alumno':'Provar com a alumne','Ver el panel de tienda':'Veure el tauler de la botiga',
+'Para el alumno':"Per a l'alumne",'Crea su cuenta':'Crea el seu compte','Solo nombre y correo, una única vez.':'Només nom i correu, una sola vegada.',
+'Elige antes de las 9:00':'Tria abans de les 9:00','Ve lo que queda de cada producto, los alérgenos y elige patio o mediodía.':'Veu el que queda de cada producte, els al·lèrgens i tria pati o migdia.',
+'Bizum, tarjeta o saldo. Puede cancelar hasta las 9:00 y el dinero vuelve a su saldo.':'Bizum, targeta o saldo. Pot cancel·lar fins a les 9:00 i els doblers tornen al seu saldo.',
+'Recoge con su código':'Recull amb el seu codi','Enseña el código de 4 letras o el QR en caja y se lleva su merienda.':"Mostra el codi de 4 lletres o el QR a la caixa i s'endú el berenar.",
+'Para la tienda':'Per a la botiga','Ajusta los productos':'Ajusta els productes','Decide qué se puede encargar y el máximo de piezas al día.':'Decideix què es pot encarregar i el màxim de peces al dia.',
+'A las 9:00, mira qué hornear':'A les 9:00, mira què cal enfornar','El panel suma lo encargado por hornada y añade un margen para quien compre sin encargo.':"El tauler suma el que s'ha encarregat per fornada i hi afegeix un marge per a qui compri sense encàrrec.",
+'Prepara los encargos':'Prepara els encàrrecs','Cuando sale cada hornada, marca los encargos como listos. El alumno lo ve en su móvil.':"Quan surt cada fornada, marca els encàrrecs com a llests. L'alumne ho veu al mòbil.",
+'Entrega en segundos':'Lliura en segons','Escribe el código del alumno, aparece su encargo y pulsas Entregar. Ya está pagado.':"Escriu el codi de l'alumne, apareix el seu encàrrec i prems Lliurar. Ja està pagat.",
+'Un día con Berenar Ja':'Un dia amb Berenar Ja','Tarde anterior':'Tarda anterior','Se abren los encargos':"S'obren els encàrrecs",
+'Los alumnos encargan y pagan desde casa o desde clase.':'Els alumnes encarreguen i paguen des de casa o des de classe.',
+'Cierre de encargos':"Tancament d'encàrrecs",'La tienda ve el plan de horneado definitivo para el patio y el mediodía.':'La botiga veu el pla de fornades definitiu per al pati i el migdia.',
+'Horneado':'Fornades','Se hornea lo encargado más el margen. Los encargos se marcan como listos.':"S'enforna el que s'ha encarregat més el marge. Els encàrrecs es marquen com a llests.",
+'Los alumnos enseñan su código y recogen sin cola. Quien no ha encargado compra como siempre.':'Els alumnes mostren el codi i recullen sense cua. Qui no ha encarregat compra com sempre.',
+'Segunda recogida para quien sale más tarde.':'Segona recollida per a qui surt més tard.',
+'Qué gana la tienda':'Què hi guanya la botiga','Se hornea lo justo':"S'enforna el just",
+'Se sabe cuánto se va a vender antes de encender el horno: menos bollería tirada y menos productos agotados.':"Se sap quant es vendrà abans d'encendre el forn: menys brioixeria llençada i menys productes esgotats.",
+'Cobro por adelantado':'Cobrament per avançat','Cada encargo está pagado antes de prepararse. Si alguien no lo recoge, no se pierde dinero.':'Cada encàrrec està pagat abans de preparar-se. Si algú no el recull, no es perden doblers.',
+'Menos colas en caja':'Menys cues a la caixa','Los encargos se entregan en segundos y la caja queda libre para el resto de clientes en la hora punta.':"Els encàrrecs es lliuren en segons i la caixa queda lliure per a la resta de clients a l'hora punta.",
+'Datos para decidir':'Dades per decidir','Qué se vende más, qué días hay más movimiento y cuánto margen dejar, con números reales.':'Què es ven més, quins dies hi ha més moviment i quant de marge cal deixar, amb números reals.',
+'Preguntas frecuentes':'Preguntes freqüents',
+'¿Qué pasa si un alumno no recoge su encargo?':'Què passa si un alumne no recull el seu encàrrec?',
+'El encargo ya está pagado, así que la tienda no pierde dinero. Se guarda hasta el final de su franja de recogida; después la tienda puede venderlo.':"L'encàrrec ja està pagat, així que la botiga no perd doblers. Es guarda fins al final de la franja de recollida; després la botiga el pot vendre.",
+'¿Y los clientes que no usan la app?':"I els clients que no fan servir l'app?",
+'Siguen comprando como siempre. El margen del plan de horneado está pensado para ellos, y la tienda lo ajusta según el día.':"Continuen comprant com sempre. El marge del pla de fornades està pensat per a ells, i la botiga l'ajusta segons el dia.",
+'¿Se puede cancelar un encargo?':'Es pot cancel·lar un encàrrec?',
+'Sí, hasta las 9:00, cuando se cierra el plan de horneado. El importe vuelve al saldo de la app del alumno para su próximo encargo.':"Sí, fins a les 9:00, quan es tanca el pla de fornades. L'import torna al saldo de l'app de l'alumne per al seu proper encàrrec.",
+'¿Cómo se informa de los alérgenos?':"Com s'informa dels al·lèrgens?",
+'Cada producto muestra sus alérgenos antes de añadirlo al encargo. La tienda los mantiene actualizados desde el panel.':"Cada producte mostra els seus al·lèrgens abans d'afegir-lo a l'encàrrec. La botiga els manté actualitzats des del tauler.",
+'¿Qué necesita la tienda para usarla?':'Què necessita la botiga per fer-la servir?',
+'Un móvil, tablet u ordenador con navegador junto a la caja. No hace falta instalar nada ni cambiar el sistema de cobro de la tienda.':'Un mòbil, tauleta o ordinador amb navegador al costat de la caixa. No cal instal·lar res ni canviar el sistema de cobrament de la botiga.',
+'¿Esta versión ya cobra de verdad?':'Aquesta versió ja cobra de veritat?',
+'No. Esta es una demostración: los pagos son simulados y los datos se guardan solo en el dispositivo. La versión final conectaría con una pasarela de pago y un servidor compartido.':"No. Aquesta és una demostració: els pagaments són simulats i les dades només es guarden al dispositiu. La versió final es connectaria amb una passarel·la de pagament i un servidor compartit.",
+'Berenar Ja, prototipo de demostración':'Berenar Ja, prototip de demostració',
+'Cambiar de alumno':"Canviar d'alumne",'Vista':'Vista','Sección':'Secció','Idioma':'Idioma','Cerrar':'Tancar','Forma de pago':'Forma de pagament','Panel de tienda':'Tauler de la botiga'
+};
+const day=d=>d==='hoy'?'avui':'demà';
+const RULES=[
+ [/^¿Qué te guardamos para (hoy|mañana)\?$/,(m,d)=>`Què et guardem per a ${day(d)}?`],
+ [/^Quedan (.+) para encargar$/,'Queden $1 per encarregar'],
+ [/^Los encargos de (hoy|mañana) se cierran a las 9:00$/,(m,d)=>`Els encàrrecs ${d==='hoy'?"d'avui":'de demà'} es tanquen a les 9:00`],
+ [/^Quedan (\d+)$/,'Queden $1'],
+ [/^Recogida en (patio|mediodía), de (.+)$/,(m,s,t)=>`Recollida ${s==='patio'?'al pati':'al migdia'}, de ${t}`],
+ [/^Recogida de (.+)$/,'Recollida de $1'],
+ [/^(Patio|Mediodía), (.+)$/,(m,s,t)=>`${s==='Patio'?'Pati':'Migdia'}, ${t}`],
+ [/^Añadir otra \(tienes (\d+)\)$/,"Afegir-ne una altra (en tens $1)"],
+ [/^Te hemos devuelto (.+) al saldo$/,"T'hem retornat $1 al saldo"],
+ [/^La tienda lo prepara para las (.+)$/,'La botiga el prepara per a les $1'],
+ [/^¿Cancelar el encargo (\w+)\?$/,"Vols cancel·lar l'encàrrec $1?"],
+ [/^Encargo cancelado\. (.+) devueltos al saldo$/,'Encàrrec cancel·lat. $1 retornats al saldo'],
+ [/^Encargo (\w{4}) entregado$/,'Encàrrec $1 lliurat'],
+ [/^Encargo (\w{4}) listo para recoger$/,'Encàrrec $1 llest per recollir'],
+ [/^Qué hornear (hoy|mañana)$/,(m,d)=>`Què enfornar ${day(d)}`],
+ [/^(\d+) encargadas? \+ (\d+) de margen$/,(m,a,b)=>`${a} ${a==='1'?'encarregada':'encarregades'} + ${b} de marge`],
+ [/^Entregar (\w{4})$/,'Lliurar $1'],
+ [/^No hay ningún encargo con el código (.+)\. Revisa que esté bien escrito\.$/,"No hi ha cap encàrrec amb el codi $1. Revisa que estigui ben escrit."],
+ [/^(.+), (\d+) de (\d+) encargadas$/,'$1, $2 de $3 encarregades'],
+ [/^(.+) retirado del menú$/,'$1 retirat del menú'],
+ [/^Añadir (.+)$/,'Afegir $1'],
+];
+const NAMES=[['Napolitana jamón y queso','Napolitana de pernil i formatge'],['Napolitana de chocolate','Napolitana de xocolata'],['Porción de pizza','Porció de pizza'],['Donut','Dònut']];
+function tr(s){if(lang!=='ca'||s==null)return s;const k=String(s).trim();if(!k)return s;let out=CA[k];
+ if(out===undefined){for(const [re,r] of RULES){if(re.test(k)){out=k.replace(re,r);break}}}
+ if(out===undefined)out=k;NAMES.forEach(([a,b])=>{out=out.split(a).join(b)});return String(s).replace(k,out)}
+function translateDom(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('code,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){if(n._o===undefined)n._o=n.nodeValue;n.nodeValue=tr(n._o)}
+ root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{if(!el.hasAttribute(a))return;el._oa=el._oa||{};if(el._oa[a]===undefined)el._oa[a]=el.getAttribute(a);el.setAttribute(a,tr(el._oa[a]))})})}
+function setLang(l,init){lang=l;LS.set('bj3_lang',l);document.documentElement.lang=l;['es','ca'].forEach(x=>document.getElementById('l-'+x).setAttribute('aria-pressed',x===l));
+ translateDom(document.getElementById('top'));if(!init){closeSheet();render()}}
+
+/* ---------- Cómo funciona ---------- */
+function info(){return`
+<section class="info-hero"><div><h1>Merienda encargada, hornada justa</h1>
+<p class="lead">Berenar Ja permite a los alumnos encargar y pagar su merienda antes de las 9:00. La tienda sabe exactamente qué hornear, cobra por adelantado y entrega sin colas a la hora del patio.</p>
+<div class="cta-band"><button class="cta c" style="width:auto;padding:14px 22px" onclick="go('alumno')">Probar como alumno</button><button class="btn2" onclick="stab='plan';go('tienda')">Ver el panel de tienda</button></div></div>
+<div class="phones" aria-hidden="true"><div class="ph"><div class="ph-in">${['nap','piz','cro','don'].map(id=>`<div class="pr">${ico(id,P(id).tile)}<i></i></div>`).join('')}<div class="big"></div></div></div>
+<div class="ph"><div class="ph-in"><div class="ok"><svg><use href="#i-check"/></svg></div><div class="code">7GA8</div><div class="qr" style="width:70px;height:70px;margin:12px auto 0;padding:7px">${qr('7GA8')}</div></div></div></div></section>
+
+<section class="sec"><div class="sec-h"><h2>Para el alumno</h2></div><ol class="steps">
+<li class="panel"><h3>Crea su cuenta</h3><p>Solo nombre y correo, una única vez.</p></li>
+<li class="panel"><h3>Elige antes de las 9:00</h3><p>Ve lo que queda de cada producto, los alérgenos y elige patio o mediodía.</p></li>
+<li class="panel"><h3>Paga desde el móvil</h3><p>Bizum, tarjeta o saldo. Puede cancelar hasta las 9:00 y el dinero vuelve a su saldo.</p></li>
+<li class="panel"><h3>Recoge con su código</h3><p>Enseña el código de 4 letras o el QR en caja y se lleva su merienda.</p></li></ol></section>
+
+<section class="sec"><div class="sec-h"><h2>Para la tienda</h2></div><ol class="steps shop">
+<li class="panel"><h3>Ajusta los productos</h3><p>Decide qué se puede encargar y el máximo de piezas al día.</p></li>
+<li class="panel"><h3>A las 9:00, mira qué hornear</h3><p>El panel suma lo encargado por hornada y añade un margen para quien compre sin encargo.</p></li>
+<li class="panel"><h3>Prepara los encargos</h3><p>Cuando sale cada hornada, marca los encargos como listos. El alumno lo ve en su móvil.</p></li>
+<li class="panel"><h3>Entrega en segundos</h3><p>Escribe el código del alumno, aparece su encargo y pulsas Entregar. Ya está pagado.</p></li></ol></section>
+
+<section class="sec"><div class="sec-h"><h2>Un día con Berenar Ja</h2></div><div class="panel day">
+<div class="day-r"><time>Tarde anterior</time><div><b>Se abren los encargos</b><p>Los alumnos encargan y pagan desde casa o desde clase.</p></div></div>
+<div class="day-r"><time class="tn">9:00</time><div><b>Cierre de encargos</b><p>La tienda ve el plan de horneado definitivo para el patio y el mediodía.</p></div></div>
+<div class="day-r"><time class="tn">9:00 – 10:40</time><div><b>Horneado</b><p>Se hornea lo encargado más el margen. Los encargos se marcan como listos.</p></div></div>
+<div class="day-r"><time class="tn">10:55 – 11:25</time><div><b>Patio</b><p>Los alumnos enseñan su código y recogen sin cola. Quien no ha encargado compra como siempre.</p></div></div>
+<div class="day-r"><time class="tn">14:00 – 14:30</time><div><b>Mediodía</b><p>Segunda recogida para quien sale más tarde.</p></div></div></div></section>
+
+<section class="sec"><div class="sec-h"><h2>Qué gana la tienda</h2></div><div class="gains">
+<div class="panel gain"><div class="gi"><svg><use href="#i-oven"/></svg></div><div><h3>Se hornea lo justo</h3><p>Se sabe cuánto se va a vender antes de encender el horno: menos bollería tirada y menos productos agotados.</p></div></div>
+<div class="panel gain"><div class="gi"><svg><use href="#i-check"/></svg></div><div><h3>Cobro por adelantado</h3><p>Cada encargo está pagado antes de prepararse. Si alguien no lo recoge, no se pierde dinero.</p></div></div>
+<div class="panel gain"><div class="gi"><svg><use href="#i-list"/></svg></div><div><h3>Menos colas en caja</h3><p>Los encargos se entregan en segundos y la caja queda libre para el resto de clientes en la hora punta.</p></div></div>
+<div class="panel gain"><div class="gi"><svg><use href="#i-chart"/></svg></div><div><h3>Datos para decidir</h3><p>Qué se vende más, qué días hay más movimiento y cuánto margen dejar, con números reales.</p></div></div></div></section>
+
+<section class="sec"><div class="sec-h"><h2>Preguntas frecuentes</h2></div><div class="panel">
+<details><summary>¿Qué pasa si un alumno no recoge su encargo?</summary><p>El encargo ya está pagado, así que la tienda no pierde dinero. Se guarda hasta el final de su franja de recogida; después la tienda puede venderlo.</p></details>
+<details><summary>¿Y los clientes que no usan la app?</summary><p>Siguen comprando como siempre. El margen del plan de horneado está pensado para ellos, y la tienda lo ajusta según el día.</p></details>
+<details><summary>¿Se puede cancelar un encargo?</summary><p>Sí, hasta las 9:00, cuando se cierra el plan de horneado. El importe vuelve al saldo de la app del alumno para su próximo encargo.</p></details>
+<details><summary>¿Cómo se informa de los alérgenos?</summary><p>Cada producto muestra sus alérgenos antes de añadirlo al encargo. La tienda los mantiene actualizados desde el panel.</p></details>
+<details><summary>¿Qué necesita la tienda para usarla?</summary><p>Un móvil, tablet u ordenador con navegador junto a la caja. No hace falta instalar nada ni cambiar el sistema de cobro de la tienda.</p></details>
+<details><summary>¿Esta versión ya cobra de verdad?</summary><p>No. Esta es una demostración: los pagos son simulados y los datos se guardan solo en el dispositivo. La versión final conectaría con una pasarela de pago y un servidor compartido.</p></details>
+</div></section>
+<p class="foot">Berenar Ja, prototipo de demostración</p>`}
+
+setLang(lang,true);
+go('alumno');
+/* Sincroniza si la vista Alumno y la Tienda están abiertas en dos pestañas del mismo dispositivo */
+addEventListener('storage',e=>{if(!e.key||!e.key.startsWith('bj3_'))return;orders=LS.get('bj3_orders',orders);user=LS.get('bj3_user',null);margin=LS.get('bj3_margin',margin);
+ (LS.get('bj3_products',[])||[]).forEach(x=>{const p=P(x.id);if(p){p.on=x.on;p.stock=x.stock}});if(document.activeElement&&document.activeElement.id==='find')return;if(!document.getElementById('sheet').innerHTML)render()});
+setInterval(()=>{if(view==='alumno'&&user&&!openCode&&!document.getElementById('sheet').innerHTML)render()},60000);
+</script>
+</body>
+</html>
