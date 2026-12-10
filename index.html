@@ -420,7 +420,9 @@ function seed(){
 }
 let orders=LS.get('bj3_orders',null);if(!orders){orders=[];orders=seed();LS.set('bj3_orders',orders)}
 const savedP=LS.get('bj3_products',null);if(savedP)savedP.forEach(s=>{const p=P(s.id);if(p){p.on=s.on;p.stock=s.stock}});
-let user=LS.get('bj3_user',null),seenIntro=LS.get('bj3_intro',false),cart={},slot='patio',pay='bizum',view='alumno',stab='plan',boardSlot='all',mobCol='pagado',openCode=null,margin=LS.get('bj3_margin',20),paying=false,query='',slide=0;
+/* Cada vez que se abre la app empieza por la presentación y la creación de cuenta (pensado para demos) */
+const lastUser=LS.get('bj3_user',null)||LS.get('bj3_last',null);if(lastUser)LS.set('bj3_last',lastUser);LS.set('bj3_user',null);LS.set('bj3_intro',false);
+let user=null,seenIntro=false,cart={},slot='patio',pay='bizum',view='alumno',stab='plan',boardSlot='all',mobCol='pagado',openCode=null,margin=LS.get('bj3_margin',20),paying=false,query='',slide=0;
 const save=()=>LS.set('bj3_orders',orders);
 const saveP=()=>LS.set('bj3_products',PRODUCTS.map(p=>({id:p.id,on:p.on,stock:p.stock})));
 const live=()=>orders.filter(o=>o.status!=='cancelado'&&!o.past);
@@ -462,7 +464,7 @@ function finishIntro(){seenIntro=true;LS.set('bj3_intro',true);render()}
 
 function signup(){return`<div class="narrow">
 <h1>Crea tu cuenta</h1><p class="lead">Solo la primera vez. Después encargas en unos segundos.</p>
-<form onsubmit="event.preventDefault();user={name:this.n.value.trim(),mail:this.m.value.trim(),saldo:0};LS.set('bj3_user',user);seedHistory();render()" style="margin-top:20px">
+<form onsubmit="event.preventDefault();user={name:this.n.value.trim(),mail:this.m.value.trim(),saldo:0};if(lastUser&&lastUser.mail&&lastUser.mail.toLowerCase()===user.mail.toLowerCase())user.saldo=lastUser.saldo||0;LS.set('bj3_user',user);seedHistory();render()" style="margin-top:20px">
 <label class="field"><span>Nombre</span><input name="n" required autocomplete="given-name" placeholder="Aina"></label>
 <label class="field"><span>Correo electrónico</span><input name="m" type="email" required autocomplete="email" placeholder="aina@correo.com"></label>
 <div style="margin-top:22px"><button class="cta c">Crear cuenta</button></div></form>
