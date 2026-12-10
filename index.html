@@ -421,7 +421,7 @@ function seed(){
 let orders=LS.get('bj3_orders',null);if(!orders){orders=[];orders=seed();LS.set('bj3_orders',orders)}
 const savedP=LS.get('bj3_products',null);if(savedP)savedP.forEach(s=>{const p=P(s.id);if(p){p.on=s.on;p.stock=s.stock}});
 /* Cada vez que se abre la app empieza por la presentación y la creación de cuenta (pensado para demos) */
-const lastUser=LS.get('bj3_user',null)||LS.get('bj3_last',null);if(lastUser)LS.set('bj3_last',lastUser);LS.set('bj3_user',null);LS.set('bj3_intro',false);
+let lastUser=LS.get('bj3_user',null)||LS.get('bj3_last',null);if(lastUser)LS.set('bj3_last',lastUser);LS.set('bj3_user',null);LS.set('bj3_intro',false);
 let user=null,seenIntro=false,cart={},slot='patio',pay='bizum',view='alumno',stab='plan',boardSlot='all',mobCol='pagado',openCode=null,margin=LS.get('bj3_margin',20),paying=false,query='',slide=0;
 const save=()=>LS.set('bj3_orders',orders);
 const saveP=()=>LS.set('bj3_products',PRODUCTS.map(p=>({id:p.id,on:p.on,stock:p.stock})));
@@ -844,6 +844,11 @@ function info(){return`
 
 setLang(lang,true);
 if(user)seedHistory();
+/* Al volver a la app (iPhone la deja en segundo plano) empieza otra vez por la presentación */
+function restartOnboarding(){if(user){lastUser=user;LS.set('bj3_last',user)}user=null;seenIntro=false;slide=0;cart={};openCode=null;histOpen=false;LS.set('bj3_user',null);LS.set('bj3_intro',false);closeSheet();go('alumno')}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>10000)restartOnboarding()});
+addEventListener('pageshow',e=>{if(e.persisted)restartOnboarding()});
 go('alumno');
 (()=>{const sp=document.getElementById('splash');if(!sp)return;document.getElementById('spSub').textContent=tr('Tu merienda, sin colas');const app=document.getElementById('app');
  const done=()=>{if(!sp.isConnected)return;sp.remove();app.classList.add('enter');setTimeout(()=>app.classList.remove('enter'),600)};
