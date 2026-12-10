@@ -39,6 +39,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10l4 4M16 10l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
  <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="7" fill="var(--ink)"/><rect x="21" y="12" width="22" height="38" rx="3" fill="var(--blue)"/><path d="M26 31l4 4 8-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-ticket" viewBox="0 0 64 64"><path d="M10 16h44v10a6 6 0 0 0 0 12v10H10V38a6 6 0 0 0 0-12z" fill="var(--butter)"/><path d="M22 28h20M22 36h12" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></symbol>
@@ -278,6 +281,31 @@ h3{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
 .tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .tog[aria-checked=true]{background:var(--green)}.tog[aria-checked=true]::after{left:21px}
 .hbars{padding:8px 18px 18px}
+.lock{text-align:center;padding-top:20px}
+.lock-ic{width:64px;height:64px;border-radius:20px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 18px}.lock-ic svg{width:30px;height:30px}
+.pin-dots{display:flex;gap:16px;justify-content:center;margin:26px 0 28px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);transition:background .12s,border-color .12s}
+.pin-dots i.on{background:var(--blue);border-color:var(--blue)}
+.pin-dots.err{animation:shake .35s}.pin-dots.err i{border-color:var(--red)}
+.pin-msg{min-height:20px;font-size:14px;color:var(--red);margin:-14px 0 10px}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.pin-dots.err{animation:none}}
+.keypad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;justify-content:center}
+.keypad button{height:76px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:26px;font-weight:600;color:var(--ink);display:grid;place-items:center}
+.keypad button.k0{background:none;border:none}
+.keypad button:active{background:var(--blue-soft)}
+.keypad button svg{width:26px;height:26px}
+.fc{display:grid;grid-template-columns:44px 1fr 84px 64px;gap:12px;align-items:center;padding:12px 18px}
+.fc+.fc{border-top:1px solid var(--line)}
+.fc .tile{width:44px;height:44px;border-radius:12px}.fc .tile svg{width:32px;height:32px}
+.fc .v{text-align:right;font-size:20px;font-weight:700}.fc .v.big{font-size:24px;font-weight:800;color:var(--blue)}
+.fc .fc-d{display:none}
+@media (min-width:700px){.fc .fc-d{display:block}}
+@media (max-width:520px){.fc{grid-template-columns:40px 1fr 66px 40px;gap:10px;padding:12px 14px}.fc .tile{width:40px;height:40px}.fc-h{font-size:11px}}
+.fc-h{padding:14px 18px 6px;font-size:12px;color:var(--sub);font-weight:600}.fc-h span{text-align:right}
+.insight{display:flex;gap:14px;align-items:center;padding:16px 18px;margin-top:16px}
+.insight .ic{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none}.insight .ic svg{width:22px;height:22px}
+.apply{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;margin-top:16px}
 .hb{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
 .hb .tr{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
 .week{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 18px 0}
@@ -381,7 +409,7 @@ function deadline(){const now=new Date(),d=new Date(now);d.setHours(9,0,0,0);let
  const ms=d-now,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return{forDay,txt:h?`${h} h ${m} min`:`${m} min`,frac:Math.min(1,ms/(24*36e5))}}
 
 function render(){const app=document.getElementById('app');
- if(view==='tienda')app.innerHTML=staff();
+ if(view==='tienda')app.innerHTML=staffOk?staff():lockScreen();
  else if(view==='info')app.innerHTML=info();
  else if(!seenIntro)app.innerHTML=intro();
  else if(!user)app.innerHTML=signup();
@@ -494,10 +522,10 @@ function closeSheet(){document.getElementById('sheet').innerHTML=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!paying)closeSheet()});
 
 /* ---------- Tienda ---------- */
-function staff(){const pend=live().filter(o=>o.status==='pagado').length;const tabs=[['plan','Qué hornear','oven'],['encargos','Encargos','list'],['productos','Productos','box'],['resumen','Resumen','chart']];
+function staff(){const pend=live().filter(o=>o.status==='pagado').length;const tabs=[['plan','Qué hornear','oven'],['prevision','Previsión','trend'],['encargos','Encargos','list'],['productos','Productos','box'],['resumen','Resumen','chart']];
  return`<div class="staff"><nav class="side" aria-label="Panel de tienda"><div class="store"><b>Tienda de Artà</b>Panel del personal</div>
-${tabs.map(([k,t,i])=>`<button aria-current="${stab===k}" onclick="stab='${k}';render()"><svg aria-hidden="true"><use href="#i-${i}"/></svg>${t}${k==='encargos'&&pend?`<span class="cnt tn">${pend}</span>`:''}</button>`).join('')}</nav>
-<div>${stab==='plan'?plan():stab==='encargos'?board():stab==='productos'?prods():summary()}</div></div>`}
+${tabs.map(([k,t,i])=>`<button aria-current="${stab===k}" onclick="stab='${k}';render()"><svg aria-hidden="true"><use href="#i-${i}"/></svg>${t}${k==='encargos'&&pend?`<span class="cnt tn">${pend}</span>`:''}</button>`).join('')}<button onclick="lockStaff()"><svg aria-hidden="true"><use href="#i-lock"/></svg>Cerrar panel</button></nav>
+<div>${stab==='plan'?plan():stab==='prevision'?forecast():stab==='encargos'?board():stab==='productos'?prods():summary()}</div></div>`}
 
 function plan(){const dl=deadline(),units=PRODUCTS.reduce((s,p)=>s+ordered(p.id),0);
  const batch=s=>{const rows=PRODUCTS.map(p=>{const o=live().filter(x=>x.slot===s.id).reduce((a,x)=>a+(x.items[p.id]||0),0),x=Math.ceil(o*margin/100);return{p,o,x,t:o+x}}).filter(r=>r.t>0);const tot=rows.reduce((a,r)=>a+r.t,0);
@@ -538,12 +566,54 @@ function summary(){const l=live(),done=l.filter(o=>o.status==='entregado').lengt
 <div class="stats"><div class="panel stat"><b class="tn">${Math.round(l.reduce((s,o)=>s+o.total,0))} €</b><span>cobrado por adelantado</span></div><div class="panel stat"><b class="tn">${done} de ${l.length}</b><span>encargos entregados</span></div><div class="panel stat"><b class="tn">${(l.reduce((s,o)=>s+o.total,0)/Math.max(l.length,1)).toFixed(2).replace('.',',')} €</b><span>gasto medio</span></div><div class="panel stat"><b class="tn">${orders.filter(o=>o.status==='cancelado').length}</b><span>cancelados antes de las 9:00</span></div></div>
 <div class="two"><div class="panel"><div class="batch-h"><h3>Lo más encargado hoy</h3></div><div class="hbars">${rank.map(r=>`<div class="hb"><span>${r.p.name}</span><div class="tr"><i style="width:${r.n/mx*100}%"></i></div><b class="tn" style="text-align:right">${r.n}</b></div>`).join('')}</div></div>
 <div class="panel"><div class="batch-h"><h3>Piezas encargadas por día</h3><span class="small" style="margin-left:auto">Días anteriores de ejemplo</span></div><div class="week">${days.map(([d,n],i)=>`<div class="${i===4?'today':''}"><b class="tn">${n}</b><i style="height:${n/dm*100}%"></i>${d}</div>`).join('')}</div><div style="height:16px"></div></div></div>`}
+/* ---------- PIN del personal ---------- */
+const STAFF_PIN='1234';
+let staffOk=LS.get('bj3_staffok',false),pin='',pinErr=false;
+function lockScreen(){return`<div class="narrow lock"><div class="lock-ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><h1>Panel de la tienda</h1><p class="lead">Introduce el PIN del personal para entrar.</p>
+<div class="pin-dots${pinErr?' err':''}">${[0,1,2,3].map(i=>`<i class="${i<pin.length?'on':''}"></i>`).join('')}</div>
+<p class="pin-msg" aria-live="polite">${pinErr?'PIN incorrecto. Prueba otra vez.':''}</p>
+<div class="keypad">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k===''?'<span></span>':k==='del'?`<button class="k0" onclick="pinKey('del')" aria-label="Borrar"><svg aria-hidden="true"><use href="#i-del"/></svg></button>`:`<button onclick="pinKey('${k}')">${k}</button>`).join('')}</div>
+<p class="small" style="margin-top:22px">PIN de demostración: 1234</p></div>`}
+function pinKey(k){if(k==='del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;pinErr=false;
+ if(pin.length===4){if(pin===STAFF_PIN){staffOk=true;LS.set('bj3_staffok',true);pin='';render();toast('Panel desbloqueado');return}pinErr=true;pin=''}
+ render()}
+function lockStaff(){staffOk=false;LS.set('bj3_staffok',false);pin='';pinErr=false;go('alumno');toast('Panel cerrado')}
+addEventListener('keydown',e=>{if(view!=='tienda'||staffOk||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del')});
+
+/* ---------- Previsión con historial ---------- */
+const BASE={nap:30,njq:14,piz:22,cro:16,ens:9,don:11},WDF=[1,.9,1.15,.95,1.2];
+const WDN=['lunes','martes','miércoles','jueves','viernes'],WDS=['Lun','Mar','Mié','Jue','Vie'];
+const rnd=n=>{const x=Math.sin(n)*1e4;return x-Math.floor(x)};
+const hist=(id,w,d)=>{const i=PRODUCTS.findIndex(p=>p.id===id);return Math.round(BASE[id]*WDF[d]*(.88+rnd(i*31+w*7+d+1)*.24))};
+const preFrac=id=>.74+rnd(PRODUCTS.findIndex(p=>p.id===id)*13+5)*.08;
+function fcDay(){const t=new Date();if(deadline().forDay==='mañana')t.setDate(t.getDate()+1);while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);return t.getDay()-1}
+function forecast(){const d=fcDay(),wd=WDN[d];
+ const rows=PRODUCTS.filter(p=>p.on).map(p=>{const v=[0,1,2,3].map(w=>hist(p.id,w,d)),avg=Math.round(v.reduce((a,b)=>a+b,0)/4),pre=Math.round(avg*preFrac(p.id));return{p,v,avg,pre,walk:avg-pre,o:ordered(p.id)}});
+ const T=k=>rows.reduce((a,r)=>a+r[k],0);
+ const sug=Math.min(60,Math.max(0,Math.round(T('walk')/Math.max(T('pre'),1)*20)*5));
+ rows.forEach(r=>r.rec=Math.max(r.avg,r.o+Math.ceil(r.o*sug/100)));
+ const dayTot=[0,1,2,3,4].map(i=>Math.round(PRODUCTS.reduce((a,p)=>a+[0,1,2,3].reduce((s,w)=>s+hist(p.id,w,i),0)/4,0))),dm=Math.max(...dayTot);
+ const mean=dayTot.reduce((a,b)=>a+b,0)/5,diff=Math.round((dayTot[d]/mean-1)*100);
+ return`<div class="s-head"><div><h1>Previsión para el ${wd}</h1><p class="lead">Lo que se suele vender ese día según las últimas 4 semanas, comparado con lo que ya está encargado.</p></div></div>
+<div class="stats"><div class="panel stat"><b class="tn">${T('rec')}</b><span>piezas recomendadas</span></div><div class="panel stat"><b class="tn">${T('avg')}</b><span>se venden de media</span></div><div class="panel stat"><b class="tn">${T('o')}</b><span>ya encargadas</span></div><div class="panel stat"><b class="tn">${sug} %</b><span>margen sugerido</span></div></div>
+<div class="panel insight"><div class="ic"><svg aria-hidden="true"><use href="#i-trend"/></svg></div><div>${diff>=0?`Los ${wd} se vende un ${diff} % más que la media de la semana.`:`Los ${wd} se vende un ${-diff} % menos que la media de la semana.`} <span class="small">Calculado con lo que se vende con y sin encargo.</span></div></div>
+<div class="panel sec"><div class="fc fc-h"><span></span><b style="font-weight:600;text-align:left">Por producto</b><span>Encargadas</span><span>Hornear</span></div>
+${rows.map(r=>`<div class="fc">${ico(r.p.id,r.p.tile)}<div><b style="font-weight:600">${r.p.name}</b><div class="small tn">Se venden ${r.avg} de media.</div><div class="small tn fc-d">Últimos 4 ${wd}: ${r.v.join(', ')}</div></div><div class="v tn">${r.o}</div><div class="v big tn">${r.rec}</div></div>`).join('')}</div>
+<div class="panel sec"><div class="batch-h"><h3>Piezas vendidas por día</h3><span class="small" style="margin-left:auto">Media de 4 semanas</span></div><div class="week">${dayTot.map((n,i)=>`<div class="${i===d?'today':''}"><b class="tn">${n}</b><i style="height:${n/dm*100}%"></i>${WDS[i]}</div>`).join('')}</div><div style="height:16px"></div></div>
+<div class="panel apply"><div style="flex:1;min-width:220px"><b>Margen para venta sin encargo: ${sug} %</b><div class="small">Es lo que suele venderse sin encargo comparado con lo encargado. Ahora tienes puesto un ${margin} %.</div></div>${margin===sug?'<span class="badge g">Ya lo estás usando</span>':`<button class="btn-dark" onclick="margin=${sug};LS.set('bj3_margin',margin);stab='plan';render();toast('Margen actualizado al ${sug} %')">Usar ${sug} % en Qué hornear</button>`}</div>
+<p class="foot" style="margin-top:14px">Previsión con datos de ejemplo. Con la app en marcha se calcula con las ventas reales de la tienda.</p>`}
 function resetDemo(){orders=[];orders=seed();save();cart={};openCode=null;query='';toast('Datos de la demo reiniciados');render()}
 
 
 /* ---------- Idioma (ES / CA) ---------- */
 let lang=LS.get('bj3_lang',null)||((navigator.language||'').toLowerCase().startsWith('ca')?'ca':'es');
 const CA={
+'Panel de la tienda':'Panell de la botiga','Introduce el PIN del personal para entrar.':'Introdueix el PIN del personal per entrar.','PIN incorrecto. Prueba otra vez.':'PIN incorrecte. Torna-ho a provar.','PIN de demostración: 1234':'PIN de demostració: 1234','Panel desbloqueado':'Panell desbloquejat','Cerrar panel':'Tancar panell','Panel cerrado':'Panell tancat','Borrar':'Esborrar',
+'Previsión':'Previsió','Lo que se suele vender ese día según las últimas 4 semanas, comparado con lo que ya está encargado.':"El que se sol vendre aquell dia segons les darreres 4 setmanes, comparat amb el que ja està encarregat.",
+'piezas recomendadas':'peces recomanades','se venden de media':'es venen de mitjana','ya encargadas':'ja encarregades','margen sugerido':'marge suggerit','Calculado con lo que se vende con y sin encargo.':'Calculat amb el que es ven amb encàrrec i sense.',
+'Por producto':'Per producte','Encargadas':'Encarregades','Media':'Mitjana','Hornear':'Enfornar','Piezas vendidas por día':'Peces venudes per dia','Media de 4 semanas':'Mitjana de 4 setmanes','Ya lo estás usando':'Ja el fas servir',
+'Previsión con datos de ejemplo. Con la app en marcha se calcula con las ventas reales de la tienda.':"Previsió amb dades d'exemple. Amb l'app en marxa es calcula amb les vendes reals de la botiga.",
+'Jue':'Dj','Vie':'Dv',
 'Alumno':'Alumne','Tienda':'Botiga','Cómo funciona':'Com funciona','Ayuda':'Ajuda',
 'Elige tu merienda antes de las 9:00':'Tria el teu berenar abans de les 9:00',
 'Napolitanas, pizza, croissants y ensaïmadas recién hechas. Tú eliges, la tienda hornea lo justo.':'Napolitanes, pizza, croissants i ensaïmades acabats de fer. Tu tries i la botiga enforna el just.',
@@ -639,7 +709,16 @@ const CA={
 'Cambiar de alumno':"Canviar d'alumne",'Vista':'Vista','Sección':'Secció','Idioma':'Idioma','Cerrar':'Tancar','Forma de pago':'Forma de pagament','Panel de tienda':'Tauler de la botiga'
 };
 const day=d=>d==='hoy'?'avui':'demà';
+const WDCA={lunes:'dilluns',martes:'dimarts','miércoles':'dimecres',jueves:'dijous',viernes:'divendres'};
 const RULES=[
+ [/^Previsión para el (\S+)$/,(m,w)=>`Previsió per a ${WDCA[w]||w}`],
+ [/^Los (\S+) se vende un (\d+) % (más|menos) que la media de la semana\.$/,(m,w,n,x)=>`Els ${WDCA[w]||w} es ven un ${n} % ${x==='más'?'més':'menys'} que la mitjana de la setmana.`],
+ [/^Últimos 4 (\S+): (.+)$/,(m,w,v)=>`Darrers 4 ${WDCA[w]||w}: ${v}`],
+ [/^Se venden (\d+) de media\.$/,"Se'n venen $1 de mitjana."],
+ [/^Margen para venta sin encargo: (\d+) %$/,'Marge per a venda sense encàrrec: $1 %'],
+ [/^Es lo que suele venderse sin encargo comparado con lo encargado\. Ahora tienes puesto un (\d+) %\.$/,"És el que se sol vendre sense encàrrec comparat amb l'encarregat. Ara tens posat un $1 %."],
+ [/^Usar (\d+) % en Qué hornear$/,'Usar $1 % a Què enfornar'],
+ [/^Margen actualizado al (\d+) %$/,'Marge actualitzat al $1 %'],
  [/^¿Qué te guardamos para (hoy|mañana)\?$/,(m,d)=>`Què et guardem per a ${day(d)}?`],
  [/^Quedan (.+) para encargar$/,'Queden $1 per encarregar'],
  [/^Los encargos de (hoy|mañana) se cierran a las 9:00$/,(m,d)=>`Els encàrrecs ${d==='hoy'?"d'avui":'de demà'} es tanquen a les 9:00`],
