@@ -405,7 +405,7 @@ const PRODUCTS=[
  {id:'ens',name:'Ensaïmada',p:1.40,stock:15,on:true,tile:'#f3eee6',desc:'Ensaïmada mallorquina con azúcar glas.',al:['Gluten','Huevo']},
  {id:'don',name:'Donut',p:1.10,stock:20,on:true,tile:'#fde8ef',desc:'Donut glaseado con fideos de colores.',al:['Gluten','Leche','Soja']},
 ];
-const SLOTS=[{id:'patio',name:'Patio',time:'10:55 – 11:25',ready:'10:40'},{id:'tarde',name:'Mediodía',time:'14:00 – 14:30',ready:'13:45'}];
+const SLOTS=[{id:'patio',name:'Patio',time:'10:45 – 11:20',ready:'10:30'},{id:'tarde',name:'Mediodía',time:'14:00 – 14:30',ready:'13:45'}];
 const STATUS={pagado:{t:'Por preparar',c:'var(--blue)'},listo:{t:'Listo para recoger',c:'var(--butter)'},entregado:{t:'Entregado',c:'var(--green)'},cancelado:{t:'Cancelado',c:'var(--red)'}};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const eur=n=>n.toFixed(2).replace('.',',')+' €';
@@ -826,8 +826,8 @@ function info(){return`
 <section class="sec"><div class="sec-h"><h2>Un día con Berenar Ja</h2></div><div class="panel day">
 <div class="day-r"><time>Tarde anterior</time><div><b>Se abren los encargos</b><p>Los alumnos encargan y pagan desde casa o desde clase.</p></div></div>
 <div class="day-r"><time class="tn">9:00</time><div><b>Cierre de encargos</b><p>La tienda ve el plan de horneado definitivo para el patio y el mediodía.</p></div></div>
-<div class="day-r"><time class="tn">9:00 – 10:40</time><div><b>Horneado</b><p>Se hornea lo encargado más el margen. Los encargos se marcan como listos.</p></div></div>
-<div class="day-r"><time class="tn">10:55 – 11:25</time><div><b>Patio</b><p>Los alumnos enseñan su código y recogen sin cola. Quien no ha encargado compra como siempre.</p></div></div>
+<div class="day-r"><time class="tn">9:00 – 10:30</time><div><b>Horneado</b><p>Se hornea lo encargado más el margen. Los encargos se marcan como listos.</p></div></div>
+<div class="day-r"><time class="tn">10:45 – 11:20</time><div><b>Patio</b><p>Los alumnos enseñan su código y recogen sin cola. Quien no ha encargado compra como siempre.</p></div></div>
 <div class="day-r"><time class="tn">14:00 – 14:30</time><div><b>Mediodía</b><p>Segunda recogida para quien sale más tarde.</p></div></div></div></section>
 
 <section class="sec"><div class="sec-h"><h2>Qué gana la tienda</h2></div><div class="gains">
