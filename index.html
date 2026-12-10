@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg class="sp-mark" viewBox="0 0 32 32"><g class="sp-steam" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M12 9.5c-1.2-1.4 1.2-2.4 0-4"/><path d="M16 9c-1.2-1.4 1.2-2.4 0-4"/><path d="M20 9.5c-1.2-1.4 1.2-2.4 0-4"/></g><g class="sp-bun"><path d="M7 21.5C8 16 11.5 13 16 13s8 3 9 8.5c-2.5 1.6-5.5 2.5-9 2.5s-6.5-.9-9-2.5z" fill="#fff"/><path d="M13 14l-1 9M19 14l1 9" stroke="#2347d6" stroke-width="1.8"/></g></svg><div class="sp-name">Berenar Ja</div><div class="sp-sub" id="spSub">Tu merienda, sin colas</div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-nap" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="9" fill="#e7a95c"/><rect x="8" y="18" width="48" height="10" rx="5" fill="#f2c27f"/><path d="M18 34h28M18 40h28" stroke="#5a3218" stroke-width="4" stroke-linecap="round"/></symbol>
  <symbol id="i-njq" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="9" fill="#e9b06a"/><rect x="8" y="18" width="48" height="10" rx="5" fill="#f4ca8c"/><path d="M14 36c6-4 10 4 18 0s12-4 18 0" stroke="#ffd45c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 42c8-3 24-3 32 0" stroke="#e78f8f" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
@@ -42,6 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10l4 4M16 10l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 4.5V8h3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
  <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="7" fill="var(--ink)"/><rect x="21" y="12" width="22" height="38" rx="3" fill="var(--blue)"/><path d="M26 31l4 4 8-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-ticket" viewBox="0 0 64 64"><path d="M10 16h44v10a6 6 0 0 0 0 12v10H10V38a6 6 0 0 0 0-12z" fill="var(--butter)"/><path d="M22 28h20M22 36h12" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></symbol>
@@ -281,6 +283,30 @@ h3{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
 .tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .tog[aria-checked=true]{background:var(--green)}.tog[aria-checked=true]::after{left:21px}
 .hbars{padding:8px 18px 18px}
+#splash{position:fixed;inset:0;z-index:200;background:#2347d6;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:spOut .45s ease 1.7s forwards}
+#splash .sp-mark{width:128px;height:128px;overflow:visible}
+.sp-bun{transform-origin:16px 22px;animation:spPop .7s cubic-bezier(.2,1.5,.4,1) .1s both}
+.sp-steam path{stroke-dasharray:6;stroke-dashoffset:6;opacity:0;animation:spSteam .9s ease-out forwards}
+.sp-steam path:nth-child(1){animation-delay:.6s}.sp-steam path:nth-child(2){animation-delay:.72s}.sp-steam path:nth-child(3){animation-delay:.84s}
+.sp-name{color:#fff;font-weight:800;font-size:34px;letter-spacing:-.03em;margin-top:6px;animation:spUp .55s ease .45s both}
+.sp-sub{color:rgba(255,255,255,.75);font-size:15px;margin-top:4px;animation:spUp .55s ease .65s both}
+@keyframes spOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+@keyframes spPop{from{transform:scale(.3) translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spSteam{0%{stroke-dashoffset:6;opacity:0}35%{opacity:1}100%{stroke-dashoffset:0;opacity:.85}}
+#app.enter{animation:appIn .5s ease both}
+@keyframes appIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash{animation:spOut .3s ease .6s forwards}#splash *{animation:none!important}#app.enter{animation:none}}
+.hist-link{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;width:100%;text-align:left}
+.hist-link .ic{width:36px;height:36px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none}.hist-link .ic svg{width:20px;height:20px}
+.hist-link .chev{margin-left:auto;color:var(--sub);font-size:20px}
+.ho{padding:14px 16px}.ho+.ho{border-top:1px solid var(--line)}
+.ho-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ho-top .d{font-weight:700}
+.hstats .stat b{font-size:24px;white-space:nowrap}.hstats .tile{width:40px;height:40px;border-radius:12px}.hstats .tile svg{width:30px;height:30px}.ho-top code{font-size:13px;color:var(--sub)}.ho-top .tot{margin-left:auto;font-weight:700}
+.ho ul{list-style:none;margin:6px 0 10px;padding:0;font-size:14px;color:var(--sub)}
+.ho-act{display:flex;gap:8px;flex-wrap:wrap}
+.backl{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--blue);margin-bottom:10px}
 .lock{text-align:center;padding-top:20px}
 .lock-ic{width:64px;height:64px;border-radius:20px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 18px}.lock-ic svg{width:30px;height:30px}
 .pin-dots{display:flex;gap:16px;justify-content:center;margin:26px 0 28px}
@@ -397,7 +423,7 @@ const savedP=LS.get('bj3_products',null);if(savedP)savedP.forEach(s=>{const p=P(
 let user=LS.get('bj3_user',null),seenIntro=LS.get('bj3_intro',false),cart={},slot='patio',pay='bizum',view='alumno',stab='plan',boardSlot='all',mobCol='pagado',openCode=null,margin=LS.get('bj3_margin',20),paying=false,query='',slide=0;
 const save=()=>LS.set('bj3_orders',orders);
 const saveP=()=>LS.set('bj3_products',PRODUCTS.map(p=>({id:p.id,on:p.on,stock:p.stock})));
-const live=()=>orders.filter(o=>o.status!=='cancelado');
+const live=()=>orders.filter(o=>o.status!=='cancelado'&&!o.past);
 const ordered=id=>live().reduce((s,o)=>s+(o.items[id]||0),0);
 const left=id=>P(id).on?Math.max(0,P(id).stock-ordered(id)-(cart[id]||0)):0;
 const mine=()=>orders.filter(o=>o.mine);
@@ -414,6 +440,7 @@ function render(){const app=document.getElementById('app');
  else if(!seenIntro)app.innerHTML=intro();
  else if(!user)app.innerHTML=signup();
  else if(openCode)app.innerHTML=ticket();
+ else if(histOpen)app.innerHTML=historyView();
  else app.innerHTML=menu();
  if(view==='alumno'&&!seenIntro)bindSlides();
  translateDom(app);
@@ -435,7 +462,7 @@ function finishIntro(){seenIntro=true;LS.set('bj3_intro',true);render()}
 
 function signup(){return`<div class="narrow">
 <h1>Crea tu cuenta</h1><p class="lead">Solo la primera vez. Después encargas en unos segundos.</p>
-<form onsubmit="event.preventDefault();user={name:this.n.value.trim(),mail:this.m.value.trim(),saldo:0};LS.set('bj3_user',user);render()" style="margin-top:20px">
+<form onsubmit="event.preventDefault();user={name:this.n.value.trim(),mail:this.m.value.trim(),saldo:0};LS.set('bj3_user',user);seedHistory();render()" style="margin-top:20px">
 <label class="field"><span>Nombre</span><input name="n" required autocomplete="given-name" placeholder="Aina"></label>
 <label class="field"><span>Correo electrónico</span><input name="m" type="email" required autocomplete="email" placeholder="aina@correo.com"></label>
 <div style="margin-top:22px"><button class="cta c">Crear cuenta</button></div></form>
@@ -451,6 +478,7 @@ function menu(){Object.keys(cart).forEach(id=>{if(!P(id).on)delete cart[id]});co
 <h1>Hola, ${esc(user.name)}</h1><p class="lead">¿Qué te guardamos para ${dl.forDay}?${user.saldo>0?` <span class="badge g tn">Saldo ${eur(user.saldo)}</span>`:''}</p>
 ${act?`<button class="status-card" onclick="openCode='${act.code}';render();scrollTo(0,0)"><div><small>${act.status==='listo'?'Ya puedes recogerlo':'Encargo pagado'}</small>${act.status==='listo'?'Tu merienda está lista':'Ver estado y código'}</div><code>${act.code}</code></button>`:''}
 ${last?`<button class="panel again" onclick="reorder('${last.code}')"><div class="stack">${Object.keys(last.items).map(id=>ico(id,P(id).tile)).join('')}</div><div style="margin-left:6px"><b style="display:block;font-size:15px">Repetir mi último encargo</b><span class="small">${Object.entries(last.items).map(([id,q])=>`${q} × ${P(id).name}`).join(', ')}</span></div></button>`:''}
+${mine().length?`<button class="panel hist-link" onclick="histOpen=true;render();scrollTo(0,0)"><span class="ic"><svg aria-hidden="true"><use href="#i-hist"/></svg></span><div><b style="display:block;font-size:15px">Mis encargos</b><span class="small tn">${mine().length} ${plural(mine().length,'encargo','encargos')} en total</span></div><span class="chev" aria-hidden="true">›</span></button>`:''}
 <div class="panel deadline"><svg class="ring" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="19" cy="19" r="15" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-dl.frac)}" transform="rotate(-90 19 19)"/></svg><div><b>Quedan ${dl.txt} para encargar</b><span>Los encargos de ${dl.forDay} se cierran a las 9:00</span></div></div>
 <section class="sec"><div class="sec-h"><h2>Recogida</h2></div><div class="slots">${SLOTS.map(s=>`<button class="slot" aria-pressed="${s.id===slot}" onclick="slot='${s.id}';render()"><b>${s.name}</b><span class="tn">${s.time}</span></button>`).join('')}</div></section>
 <section class="sec"><div class="sec-h"><h2>Del horno</h2><small>Toca un producto para ver los alérgenos</small></div>
@@ -460,7 +488,22 @@ ${last?`<button class="panel again" onclick="reorder('${last.code}')"><div class
 <p class="foot">Prototipo para presentación. Precios de ejemplo y pagos simulados.<br><button class="link" style="font-size:12px;margin-top:6px" onclick="logout()">Cambiar de alumno</button></p>
 </div><aside class="aside">${cartPanel()}</aside></div>
 ${n?`<div class="cartbar"><button class="cta" onclick="openPay()"><span><span class="n tn">${n}</span>Revisar encargo</span><em class="tn" style="font-style:normal">${eur(sum(cart))}</em></button></div>`:''}`}
-function logout(){user=null;cart={};openCode=null;LS.set('bj3_user',null);render();scrollTo(0,0)}
+let histOpen=false;
+function seedHistory(){if(orders.some(o=>o.mine&&o.past))return;const day=864e5,now=Date.now();
+ const past=[[1,{nap:1},'patio','entregado'],[2,{piz:1,don:1},'patio','entregado'],[3,{nap:2},'patio','cancelado'],[6,{cro:1,nap:1},'tarde','entregado'],[8,{piz:1},'patio','entregado'],[9,{ens:1},'patio','entregado']];
+ past.reverse().forEach(([d,items,sl,st])=>{const t=new Date(now-d*day);t.setHours(8,10+d,0,0);orders.push({code:mkCode(),name:user.name,slot:sl,items,total:sum(items),status:st,mine:true,past:true,at:+t})});save()}
+function fmtDay(ts){if(!ts)return'Hoy';const a=new Date(ts),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);const n=Math.round((b-a)/864e5);
+ if(n===0)return'Hoy';if(n===1)return'Ayer';const t=new Date(ts).toLocaleDateString(lang==='ca'?'ca-ES':'es-ES',{weekday:'long',day:'numeric',month:'short'}).replace('.','');return t[0].toUpperCase()+t.slice(1)}
+function historyView(){const l=mine().slice().sort((a,b)=>(b.at||Date.now())-(a.at||Date.now()));const ok=l.filter(o=>o.status!=='cancelado');
+ const spent=ok.reduce((s,o)=>s+o.total,0),cnt={};ok.forEach(o=>Object.entries(o.items).forEach(([id,q])=>cnt[id]=(cnt[id]||0)+q));const fav=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const badge=o=>`<span class="badge ${o.status==='entregado'?'g':o.status==='cancelado'?'':o.status==='listo'?'y':'b'}">${STATUS[o.status].t}</span>`;
+ return`<div class="narrow" style="max-width:640px"><button class="backl" onclick="histOpen=false;render();scrollTo(0,0)">← Volver al menú</button><h1>Mis encargos</h1><p class="lead">Todo lo que has encargado. Toca Repetir para volver a pedir lo mismo.</p>
+<div class="stats hstats" style="grid-template-columns:repeat(3,1fr)"><div class="panel stat"><b class="tn">${ok.length}</b><span>${plural(ok.length,'encargo','encargos')}</span></div><div class="panel stat"><b class="tn">${eur(spent)}</b><span>gastado</span></div><div class="panel stat"><span style="display:flex;align-items:center;gap:8px">${fav?ico(fav[0],P(fav[0]).tile):''}</span><span>${fav?'Tu favorito':''}</span></div></div>
+<div class="panel sec">${l.map(o=>`<div class="ho"><div class="ho-top"><span class="d">${fmtDay(o.at)}</span><code class="tn">${o.code}</code>${badge(o)}<span class="tot tn">${eur(o.total)}</span></div>
+<ul>${Object.entries(o.items).map(([id,q])=>`<li class="tn">${q} × ${P(id).name}</li>`).join('')}</ul>
+<div class="ho-act">${o.status==='pagado'||o.status==='listo'?`<button class="btn-dark" onclick="histOpen=false;openCode='${o.code}';render();scrollTo(0,0)">Ver código</button>`:''}<button class="btn2" style="padding:8px 14px;font-size:14px" onclick="histOpen=false;reorder('${o.code}');scrollTo(0,0)">Repetir</button></div></div>`).join('')}</div>
+<p class="foot">Los encargos anteriores son de ejemplo.</p></div>`}
+function logout(){histOpen=false;user=null;cart={};openCode=null;LS.set('bj3_user',null);render();scrollTo(0,0)}
 function add(id,d){if(d>0&&left(id)<=0)return;cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];closeSheet();render()}
 function reorder(code){const o=orders.find(x=>x.code===code);cart={};let miss=0;Object.entries(o.items).forEach(([id,q])=>{const k=Math.min(q,left(id));if(k)cart[id]=k;if(k<q)miss++});slot=o.slot;render();toast(miss?'Algún producto ya no queda; revisa tu encargo':'Hemos añadido tu último encargo')}
 function openProduct(id){const p=P(id),l=left(id),q=cart[id]||0;sheet(`<button class="sheet-x" aria-label="Cerrar" onclick="closeSheet()">×</button>
@@ -479,7 +522,7 @@ function drawPay(){const t=sum(cart),s=S(slot),sal=user.saldo||0;if(pay==='walle
 <button class="cta c" onclick="doPay()" ${paying?'disabled':''}>${paying?'<span class="spinner"></span>':`Pagar ${eur(t)}`}</button>
 <p class="note">Simulación: no se realiza ningún cobro. Puedes cancelar hasta las 9:00.</p>`)}
 function doPay(){paying=true;drawPay();setTimeout(()=>{const t=sum(cart);if(pay==='wallet'){user.saldo=Math.round((user.saldo-t)*100)/100;LS.set('bj3_user',user)}
- const o={code:mkCode(),name:user.name,slot,items:{...cart},total:t,status:'pagado',mine:true};orders.push(o);save();cart={};openCode=o.code;paying=false;closeSheet();render();scrollTo(0,0)},1200)}
+ const o={code:mkCode(),name:user.name,slot,items:{...cart},total:t,status:'pagado',mine:true,at:Date.now()};orders.push(o);save();cart={};openCode=o.code;paying=false;closeSheet();render();scrollTo(0,0)},1200)}
 
 /* QR real (versión 1, corrección L): se puede escanear con cualquier lector */
 function qrMatrix(text){const N=21,M=[],F=[];for(let y=0;y<N;y++){M.push(Array(N).fill(false));F.push(Array(N).fill(false))}
@@ -608,6 +651,8 @@ function resetDemo(){orders=[];orders=seed();save();cart={};openCode=null;query=
 /* ---------- Idioma (ES / CA) ---------- */
 let lang=LS.get('bj3_lang',null)||((navigator.language||'').toLowerCase().startsWith('ca')?'ca':'es');
 const CA={
+'Tu merienda, sin colas':'El teu berenar, sense cues','Mis encargos':'Els meus encàrrecs','Todo lo que has encargado. Toca Repetir para volver a pedir lo mismo.':'Tot el que has encarregat. Toca Repetir per tornar a demanar el mateix.',
+'gastado':'gastat','Tu favorito':'El teu preferit','Ver código':'Veure codi','Repetir':'Repetir','Hoy':'Avui','Ayer':'Ahir','Los encargos anteriores son de ejemplo.':"Els encàrrecs anteriors són d'exemple.",'Cancelado':'Cancel·lat','encargo':'encàrrec','encargos':'encàrrecs',
 'Panel de la tienda':'Panell de la botiga','Introduce el PIN del personal para entrar.':'Introdueix el PIN del personal per entrar.','PIN incorrecto. Prueba otra vez.':'PIN incorrecte. Torna-ho a provar.','PIN de demostración: 1234':'PIN de demostració: 1234','Panel desbloqueado':'Panell desbloquejat','Cerrar panel':'Tancar panell','Panel cerrado':'Panell tancat','Borrar':'Esborrar',
 'Previsión':'Previsió','Lo que se suele vender ese día según las últimas 4 semanas, comparado con lo que ya está encargado.':"El que se sol vendre aquell dia segons les darreres 4 setmanes, comparat amb el que ja està encarregat.",
 'piezas recomendadas':'peces recomanades','se venden de media':'es venen de mitjana','ya encargadas':'ja encarregades','margen sugerido':'marge suggerit','Calculado con lo que se vende con y sin encargo.':'Calculat amb el que es ven amb encàrrec i sense.',
@@ -711,6 +756,7 @@ const CA={
 const day=d=>d==='hoy'?'avui':'demà';
 const WDCA={lunes:'dilluns',martes:'dimarts','miércoles':'dimecres',jueves:'dijous',viernes:'divendres'};
 const RULES=[
+ [/^(\d+) (encargo|encargos) en total$/,(m,n,w)=>`${n} ${w==='encargo'?'encàrrec':'encàrrecs'} en total`],
  [/^Previsión para el (\S+)$/,(m,w)=>`Previsió per a ${WDCA[w]||w}`],
  [/^Los (\S+) se vende un (\d+) % (más|menos) que la media de la semana\.$/,(m,w,n,x)=>`Els ${WDCA[w]||w} es ven un ${n} % ${x==='más'?'més':'menys'} que la mitjana de la setmana.`],
  [/^Últimos 4 (\S+): (.+)$/,(m,w,v)=>`Darrers 4 ${WDCA[w]||w}: ${v}`],
@@ -795,7 +841,11 @@ function info(){return`
 <p class="foot">Berenar Ja, prototipo de demostración</p>`}
 
 setLang(lang,true);
+if(user)seedHistory();
 go('alumno');
+(()=>{const sp=document.getElementById('splash');if(!sp)return;document.getElementById('spSub').textContent=tr('Tu merienda, sin colas');const app=document.getElementById('app');
+ const done=()=>{if(!sp.isConnected)return;sp.remove();app.classList.add('enter');setTimeout(()=>app.classList.remove('enter'),600)};
+ sp.addEventListener('animationend',e=>{if(e.target===sp)done()});setTimeout(done,2600)})();
 /* Sincroniza si la vista Alumno y la Tienda están abiertas en dos pestañas del mismo dispositivo */
 addEventListener('storage',e=>{if(!e.key||!e.key.startsWith('bj3_'))return;orders=LS.get('bj3_orders',orders);user=LS.get('bj3_user',null);margin=LS.get('bj3_margin',margin);
  (LS.get('bj3_products',[])||[]).forEach(x=>{const p=P(x.id);if(p){p.on=x.on;p.stock=x.stock}});if(document.activeElement&&document.activeElement.id==='find')return;if(!document.getElementById('sheet').innerHTML)render()});
